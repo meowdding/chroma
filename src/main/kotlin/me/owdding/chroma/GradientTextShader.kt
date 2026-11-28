@@ -40,6 +40,7 @@ private fun RenderPipeline.Builder.applyShaderParams(shader: GradientTextShader,
             when (displayMode) {
                 Font.DisplayMode.SEE_THROUGH -> {
                     withShaderDefine("IS_SEE_THROUGH")
+                    withDepthStencilState(Optional.empty())
                 }
 
                 Font.DisplayMode.POLYGON_OFFSET -> {

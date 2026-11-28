@@ -1,5 +1,7 @@
 package me.owdding.chroma
 
+import com.mojang.renderpearl.api.pipeline.ColorTargetState
+import com.mojang.renderpearl.api.pipeline.CompareOp
 import com.mojang.renderpearl.api.pipeline.DepthStencilState
 import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import com.mojang.serialization.Codec
@@ -15,8 +17,7 @@ import net.minecraft.network.chat.TextColor
 import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
 import org.joml.Vector4f
-import com.mojang.renderpearl.api.pipeline.ColorTargetState
-import com.mojang.renderpearl.api.pipeline.CompareOp
+import java.util.Optional
 
 //? if < 26.3 {
 /*import com.mojang.renderpearl.api.pipeline.BindGroupLayout
@@ -74,16 +75,15 @@ private val pipelineCreator0: (GradientTextShader, Font.DisplayMode?, Boolean) -
     MemoizeUtil.memoize { shader, displayMode, grayscale ->
         val location = id("gradient_text/${displayMode?.name?.lowercase()}${if (grayscale) "_grayscale" else ""}")
         val builder = RenderPipeline.builder(
-            *buildList {
-                when (displayMode) {
-                    NORMAL, POLYGON_OFFSET -> add(RenderPipelines.WORLD_TEXT_SNIPPET)
-                    SEE_THROUGH -> add(RenderPipelines.TEXT_SNIPPET)
-                    null -> add(RenderPipelines.GUI_TEXT_SNIPPET)
-                }
-            }.toTypedArray(),
+            when (displayMode) {
+                NORMAL, POLYGON_OFFSET -> RenderPipelines.WORLD_TEXT_SNIPPET
+                SEE_THROUGH -> RenderPipelines.TEXT_SNIPPET
+                null -> RenderPipelines.GUI_TEXT_SNIPPET
+            },
         ).applyShaderParams(shader, displayMode, grayscale)
 
-        if (displayMode == null) {
+
+        if (displayMode == null || displayMode == SEE_THROUGH) { // see through and gui (displayMode = null) have no oit pass
             return@memoize RenderPipelines.register(builder.withColorTargetState(ColorTargetState(TRANSLUCENT)).build()) to null
         }
 

@@ -20,5 +20,8 @@
                 "library"
             ]
         }
-    }
+    },
+    "mixins": [
+        "meowdding-chroma-testmod.mixins.json"
+    ]
 }

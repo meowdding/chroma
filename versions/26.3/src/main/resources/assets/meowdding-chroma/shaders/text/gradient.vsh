@@ -28,12 +28,12 @@ layout(location = 3) out vec2 texCoord0;
 void main() {
     gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
 
-#if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)
+    #if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)
     sphericalVertexDistance = fog_spherical_distance(Position);
     cylindricalVertexDistance = fog_cylindrical_distance(Position);
     vertexColor = Color * sample_lightmap(Sampler2, UV2);
-#else
+    #else
     vertexColor = Color;
-#endif
+    #endif
     texCoord0 = UV0;
 }

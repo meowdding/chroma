@@ -36,6 +36,10 @@ loom {
         preferGradleTask = true
         generateRunConfig = true
         runDirectory = rootProject.file("run")
+        jvmArguments.addAll(
+            "-Djava.compiler=NONE",
+            "-XX:CompileThreshold=2000000000"
+        )
     }
 
     runs {

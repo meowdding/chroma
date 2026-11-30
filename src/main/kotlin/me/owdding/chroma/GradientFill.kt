@@ -18,6 +18,8 @@ import org.joml.Vector4f
 
 object GradientFill {
 
+    private val GRADIENT_PROVIDER_CACHE: (colors: List<Int>) -> GradientProvider = MemoizeUtil.memoize { GradientProvider { it } }
+
     fun GuiGraphicsExtractor.animatedGradient(x: Int, y: Int, width: Int, height: Int, gradient: GradientShader) {
         animatedGradient(x, y, width, height, gradient.speed, gradient.direction, gradient.provider)
     }
@@ -27,7 +29,7 @@ object GradientFill {
         width: Int, height: Int,
         speed: Float = 1f, direction: GradientDirection = GradientDirection.RIGHT, colors: List<Int>,
     ) {
-        animatedGradient(x, y, width, height, speed, direction) { colors }
+        animatedGradient(x, y, width, height, speed, direction, GRADIENT_PROVIDER_CACHE(colors))
     }
 
     fun GuiGraphicsExtractor.animatedGradient(

@@ -1,12 +1,51 @@
 package me.owdding.chroma
 
 import com.mojang.serialization.Codec
+import me.owdding.chroma.generated.MeowddingChromaCodecs
+import me.owdding.ktcodecs.GenerateCodec
+import me.owdding.ktcodecs.IncludedCodec
 import org.joml.Vector2f
+
+/**
+ * Storage for a basic Gradient
+ *
+ * @param provider A GradientProvider containing all colors
+ * @param direction The direction of your gradient
+ * @param speed How fast the gradient should be
+ * @param grayscale If the original should be rendered in grayscale, doesn't do anything in GradientFill.
+ *
+ */
+@GenerateCodec
+data class GradientShader(
+    val provider: GradientProvider,
+    val direction: GradientDirection = GradientDirection.RIGHT,
+    val speed: Float = 1f,
+    val grayscale: Boolean = false,
+) {
+    constructor(
+        colors: List<Int>,
+        direction: GradientDirection = GradientDirection.RIGHT,
+        speed: Float = 1f,
+        grayscale: Boolean = false,
+    ) : this({ colors }, direction, speed, grayscale)
+
+    constructor(
+        vararg colors: Int,
+        direction: GradientDirection = GradientDirection.RIGHT,
+        speed: Float = 1f,
+        grayscale: Boolean = false
+    ) : this({ colors.toList() }, direction, speed, grayscale)
+
+    companion object {
+        val CODEC: Codec<GradientShader> = MeowddingChromaCodecs.getCodec<GradientShader>()
+    }
+}
 
 fun interface GradientProvider {
     fun getColors(): List<Int>
 
     companion object {
+        @IncludedCodec
         val CODEC: Codec<GradientProvider> = Codec.INT.listOf(1, MAX_VALUE).xmap(
             { GradientProvider { it } },
             { it.getColors() },

@@ -51,13 +51,11 @@ fun createTextRenderType(
 }
 *///? }
 
-fun Style.textShader(): TextShader? {
-    return this.`meowddingchroma$getTextShader`()
-}
+fun Style.textShader(): TextShader? = this.`meowddingchroma$getTextShader`()
 
-fun Style.withTextShader(shader: TextShader?): Style {
-    return this.`meowddingchroma$withTextShader`(shader) ?: this
-}
+fun Style.withTextShader(shader: TextShader?): Style = this.`meowddingchroma$withTextShader`(shader) ?: this
+
+fun MutableComponent.withTextShader(shader: TextShader?): MutableComponent = withStyle(style.withTextShader(shader))
 
 var MutableComponent.textShader: TextShader?
     get() = this.style.textShader()
@@ -65,10 +63,10 @@ var MutableComponent.textShader: TextShader?
         this.withStyle(style.withTextShader(value))
     }
 
-//? if < 26.3
-//typealias PipelineResult = RenderPipeline
 //? if >= 26.3
 typealias PipelineResult = Pair<RenderPipeline, OitPipelineSet?>
+//? else
+//typealias PipelineResult = RenderPipeline
 
 
 interface TextShader {

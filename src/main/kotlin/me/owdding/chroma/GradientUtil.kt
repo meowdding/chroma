@@ -16,44 +16,44 @@ import org.joml.Vector2f
  *
  */
 @GenerateCodec
-data class GradientShader(
+public data class GradientShader(
     val provider: GradientProvider,
     val direction: GradientDirection = GradientDirection.RIGHT,
     val speed: Float = 1f,
     val grayscale: Boolean = false,
 ) {
-    constructor(
+    public constructor(
         colors: List<Int>,
         direction: GradientDirection = GradientDirection.RIGHT,
         speed: Float = 1f,
         grayscale: Boolean = false,
     ) : this({ colors }, direction, speed, grayscale)
 
-    constructor(
+    public constructor(
         vararg colors: Int,
         direction: GradientDirection = GradientDirection.RIGHT,
         speed: Float = 1f,
         grayscale: Boolean = false
     ) : this({ colors.toList() }, direction, speed, grayscale)
 
-    companion object {
-        val CODEC: Codec<GradientShader> = MeowddingChromaCodecs.getCodec<GradientShader>()
+    public companion object {
+        public val CODEC: Codec<GradientShader> = MeowddingChromaCodecs.getCodec<GradientShader>()
     }
 }
 
-fun interface GradientProvider {
-    fun getColors(): List<Int>
+public fun interface GradientProvider {
+    public fun getColors(): List<Int>
 
-    companion object {
+    public companion object {
         @IncludedCodec
-        val CODEC: Codec<GradientProvider> = Codec.INT.listOf(1, MAX_VALUE).xmap(
+        public val CODEC: Codec<GradientProvider> = Codec.INT.listOf(1, MAX_VALUE).xmap(
             { GradientProvider { it } },
             { it.getColors() },
         )
     }
 }
 
-enum class GradientDirection(val vec: Vector2f) {
+public enum class GradientDirection(public val vec: Vector2f) {
     LEFT(Vector2f(1f, 0f)),
     RIGHT(Vector2f(-1f, 0f)),
     UP(Vector2f(0f, -1f)),
@@ -65,5 +65,5 @@ enum class GradientDirection(val vec: Vector2f) {
     ;
 
     private val formattedName = name.lowercase().split("_").joinToString(" ") { it.replaceFirstChar { it.uppercase() } }
-    override fun toString() = formattedName
+    public override fun toString(): String = formattedName
 }

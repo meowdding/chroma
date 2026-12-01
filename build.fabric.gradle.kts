@@ -91,6 +91,10 @@ java {
     }
 }
 
+kotlin {
+    explicitApi()
+}
+
 tasks {
     withType<ProcessResources>().configureEach {
         val mixinJava = "JAVA_${requiredJava.majorVersion}"

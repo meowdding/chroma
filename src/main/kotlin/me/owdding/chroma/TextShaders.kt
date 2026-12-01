@@ -6,15 +6,15 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.resources.Identifier
 import org.jetbrains.annotations.ApiStatus
 
-object TextShaders {
+public object TextShaders {
 
-    var activeShader: TextShader? = null
+    public var activeShader: TextShader? = null
         @JvmStatic get
         @JvmStatic @ApiStatus.Internal set
 
-    fun GuiGraphicsExtractor.withTextShader(shader: TextShader?, action: () -> Unit) = pushPop(shader, action)
+    public fun GuiGraphicsExtractor.withTextShader(shader: TextShader?, action: () -> Unit): Unit = pushPop(shader, action)
 
-    fun pushPop(shader: TextShader?, action: () -> Unit) {
+    public fun pushPop(shader: TextShader?, action: () -> Unit) {
         activeShader = shader
         action()
         activeShader = null
@@ -26,7 +26,7 @@ object TextShaders {
         registry
     }
 
-    val CODEC: Codec<TextShader> = Identifier.CODEC.dispatch({ it.id }, { codecRegistry[it]!! })
+    public val CODEC: Codec<TextShader> = Identifier.CODEC.dispatch({ it.id }, { codecRegistry[it]!! })
 
     /*@Subscription
     private fun register(event: RegisterTextShaderEvent) {
@@ -38,7 +38,8 @@ object TextShaders {
     }*/
 }
 
-enum class PrideShader(colors: List<Int>, private val shader: GradientTextShader = GradientTextShader(colors)) : TextShader by shader, GradientProvider by shader.gradient {
+public enum class PrideShader(colors: List<Int>, private val shader: GradientTextShader = GradientTextShader(colors)) : TextShader by shader,
+    GradientProvider by shader.gradient {
     RAINBOW(0xFF0000, 0xFF7F00, 0xFFFF00, 0x00FF00, 0x0000FF, 0x4B0082, 0x8B00FF),
     BISEXUAL(0xD60270, 0x9B4F96, 0x0038A8),
     GAY(0xFF0000, 0xFF9900, 0xFFFF00, 0x33CC33, 0x3399FF, 0x9900CC),
@@ -53,10 +54,10 @@ enum class PrideShader(colors: List<Int>, private val shader: GradientTextShader
     override val id: Identifier = MeowddingChroma.id("named_gradient")
 
     constructor(vararg colors: Int) : this(
-        colors.toMutableList().apply { if (size > 1) addLast(first()) }
+        colors.toMutableList().apply { if (size > 1) addLast(first()) },
     )
 
-    fun withDirectionAndSpeed(direction: GradientDirection = GradientDirection.RIGHT, speed: Float = 1f): GradientTextShader {
+    public fun withDirectionAndSpeed(direction: GradientDirection = GradientDirection.RIGHT, speed: Float = 1f): GradientTextShader {
         return GradientTextShader(getColors(), direction, speed)
     }
 

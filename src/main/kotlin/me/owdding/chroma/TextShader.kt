@@ -9,7 +9,7 @@ import net.minecraft.network.chat.MutableComponent
 import net.minecraft.network.chat.Style
 import net.minecraft.resources.Identifier
 
-//? >= 26.3
+//? if >= 26.3
 import net.minecraft.client.renderer.oit.OitPipelineSet
 
 private val TEXT_RENDER_TYPE_CACHE: (PipelineResult, Identifier, Font.DisplayMode, Boolean) -> RenderType =
@@ -30,7 +30,8 @@ private val TEXT_RENDER_TYPE_CACHE: (PipelineResult, Identifier, Font.DisplayMod
         )
     }
 
-fun createTextRenderType(
+@JvmName("createTextRenderType")
+internal fun createTextRenderType(
     shader: TextShader,
     location: Identifier,
     mode: Font.DisplayMode,
@@ -39,45 +40,43 @@ fun createTextRenderType(
     return TEXT_RENDER_TYPE_CACHE(shader.getPipelines(mode, grayScale), location, mode, grayScale)
 }
 
-fun Style.textShader(): TextShader? = this.`meowddingchroma$getTextShader`()
+public fun Style.textShader(): TextShader? = this.`meowddingchroma$getTextShader`()
 
-fun Style.withTextShader(shader: TextShader?): Style = this.`meowddingchroma$withTextShader`(shader) ?: this
+public fun Style.withTextShader(shader: TextShader?): Style = this.`meowddingchroma$withTextShader`(shader) ?: this
 
-fun MutableComponent.withTextShader(shader: TextShader?): MutableComponent = withStyle(style.withTextShader(shader))
+public fun MutableComponent.withTextShader(shader: TextShader?): MutableComponent = withStyle(style.withTextShader(shader))
 
-var MutableComponent.textShader: TextShader?
+public var MutableComponent.textShader: TextShader?
     get() = this.style.textShader()
     set(value) {
         this.withStyle(style.withTextShader(value))
     }
 
 //? if >= 26.3
-typealias PipelineResult = Pair<RenderPipeline, OitPipelineSet?>
+public typealias PipelineResult = Pair<RenderPipeline, OitPipelineSet?>
 //? else
-//typealias PipelineResult = RenderPipeline
+//public  typealias PipelineResult = RenderPipeline
 
 
-interface TextShader {
+public interface TextShader {
 
-    val id: Identifier
+    public val id: Identifier
 
-    val pipeline: (Font.DisplayMode?, Boolean) -> PipelineResult
+    public val pipeline: (Font.DisplayMode?, Boolean) -> PipelineResult
 
-    val useWhite: Boolean get() = true
-    val hasShadow: Boolean? get() = null
+    public val useWhite: Boolean get() = true
+    public val hasShadow: Boolean? get() = null
 
     //? if < 26.3 {
-    /*fun getPipeline(mode: Font.DisplayMode?, grayScale: Boolean): RenderPipeline = getPipelines(mode, grayScale)
+    /*public fun getPipeline(mode: Font.DisplayMode?, grayScale: Boolean): RenderPipeline = getPipelines(mode, grayScale)
     *///?}
-    fun getPipelines(mode: Font.DisplayMode?, grayScale: Boolean): PipelineResult = pipeline(mode, grayScale)
+    public fun getPipelines(mode: Font.DisplayMode?, grayScale: Boolean): PipelineResult = pipeline(mode, grayScale)
 
-    fun getRenderType(location: Identifier): RenderType = getRenderType(location, Font.DisplayMode.NORMAL, false)
+    public fun getRenderType(location: Identifier): RenderType = getRenderType(location, Font.DisplayMode.NORMAL, false)
 
-    fun getRenderType(
+    public fun getRenderType(
         location: Identifier,
         mode: Font.DisplayMode,
         grayScale: Boolean,
-    ): RenderType {
-        return createTextRenderType(this, location, mode, grayScale)
-    }
+    ): RenderType = createTextRenderType(this, location, mode, grayScale)
 }

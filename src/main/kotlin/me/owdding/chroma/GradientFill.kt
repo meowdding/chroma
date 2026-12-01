@@ -16,15 +16,15 @@ import net.minecraft.util.ARGB
 import org.joml.Matrix3x2f
 import org.joml.Vector4f
 
-object GradientFill {
+public object GradientFill {
 
     private val GRADIENT_PROVIDER_CACHE: (colors: List<Int>) -> GradientProvider = MemoizeUtil.memoize { GradientProvider { it } }
 
-    fun GuiGraphicsExtractor.animatedGradient(x: Int, y: Int, width: Int, height: Int, gradient: GradientShader) {
+    public fun GuiGraphicsExtractor.animatedGradient(x: Int, y: Int, width: Int, height: Int, gradient: GradientShader) {
         animatedGradient(x, y, width, height, gradient.speed, gradient.direction, gradient.provider)
     }
 
-    fun GuiGraphicsExtractor.animatedGradient(
+    public fun GuiGraphicsExtractor.animatedGradient(
         x: Int, y: Int,
         width: Int, height: Int,
         speed: Float = 1f, direction: GradientDirection = GradientDirection.RIGHT, colors: List<Int>,
@@ -32,7 +32,7 @@ object GradientFill {
         animatedGradient(x, y, width, height, speed, direction, GRADIENT_PROVIDER_CACHE(colors))
     }
 
-    fun GuiGraphicsExtractor.animatedGradient(
+    public fun GuiGraphicsExtractor.animatedGradient(
         x: Int, y: Int,
         width: Int, height: Int,
         speed: Float = 1f, direction: GradientDirection = GradientDirection.RIGHT, colors: GradientProvider,

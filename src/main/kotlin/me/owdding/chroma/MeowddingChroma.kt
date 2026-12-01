@@ -7,16 +7,14 @@ import net.minecraft.resources.Identifier
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 
-object MeowddingChroma : ModInitializer {
-    const val ID: String = "meowdding-chroma"
-    val CONTAINER: ModContainer = FabricLoader.getInstance().allMods.find { it.metadata.id == ID }!!
-    val VERSION: String = CONTAINER.metadata.version.toString()
+public object MeowddingChroma : ModInitializer {
+    public const val ID: String = "meowdding-chroma"
+    public val CONTAINER: ModContainer = FabricLoader.getInstance().allMods.find { it.metadata.id == ID }!!
+    public val VERSION: String = CONTAINER.metadata.version.toString()
 
-    val LOGGER: Logger = LoggerFactory.getLogger(ID)
+    public val LOGGER: Logger = LoggerFactory.getLogger(ID)
 
-    fun id(string: String): Identifier = Identifier.fromNamespaceAndPath(ID, string)
+    public fun id(string: String): Identifier = Identifier.fromNamespaceAndPath(ID, string)
 
-    override fun onInitialize() {
-        LOGGER.info("Hello Meowdding Chroma!")
-    }
+    override fun onInitialize() {}
 }

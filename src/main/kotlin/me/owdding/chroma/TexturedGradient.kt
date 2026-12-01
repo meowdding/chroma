@@ -8,17 +8,17 @@ import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.util.ARGB
 import org.joml.Vector4f
 
-object TexturedGradient {
+public object TexturedGradient {
 
-    fun guiTexturedGradient(gradient: GradientShader) {
+    public fun guiTexturedGradient(gradient: GradientShader) {
         guiTexturedGradient(gradient.speed, gradient.direction, gradient.grayscale, gradient.provider)
     }
 
-    fun guiTexturedGradient(speed: Float = 1f, direction: GradientDirection = GradientDirection.RIGHT, colors: List<Int>) {
+    public fun guiTexturedGradient(speed: Float = 1f, direction: GradientDirection = GradientDirection.RIGHT, colors: List<Int>) {
         guiTexturedGradient(speed, direction) { colors }
     }
 
-    fun guiTexturedGradient(
+    public fun guiTexturedGradient(
         speed: Float = 1f,
         direction: GradientDirection = GradientDirection.RIGHT,
         grayscale: Boolean = true,

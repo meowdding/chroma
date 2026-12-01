@@ -110,11 +110,12 @@ private val pipelineCreator0: (GradientTextShader, Font.DisplayMode?, Boolean) -
 }
 *///? }
 
-class GradientTextShader(val gradient: GradientProvider, val gradientDirection: GradientDirection = RIGHT, val speed: Float = 1f) : TextShader {
-    constructor(colors: List<Int>) : this({ colors })
-    constructor(colors: List<Int>, direction: GradientDirection = RIGHT, speed: Float = 1f) : this({ colors }, direction, speed)
-    constructor(vararg colors: TextColor) : this(colors.map { it.value })
-    constructor(vararg colors: TextColor, direction: GradientDirection = RIGHT, speed: Float = 1f) : this(colors.map { it.value }, direction, speed)
+public class GradientTextShader(public val gradient: GradientProvider, public val gradientDirection: GradientDirection = RIGHT, public val speed: Float = 1f) :
+    TextShader {
+    public constructor(colors: List<Int>) : this({ colors })
+    public constructor(colors: List<Int>, direction: GradientDirection = RIGHT, speed: Float = 1f) : this({ colors }, direction, speed)
+    public constructor(vararg colors: TextColor) : this(colors.map { it.value })
+    public constructor(vararg colors: TextColor, direction: GradientDirection = RIGHT, speed: Float = 1f) : this(colors.map { it.value }, direction, speed)
 
     override val id: Identifier = ID
 
@@ -127,9 +128,9 @@ class GradientTextShader(val gradient: GradientProvider, val gradientDirection: 
 
     override val pipeline: (Font.DisplayMode?, Boolean) -> PipelineResult = { first, second -> pipelineCreator0(this, first, second) }
 
-    companion object {
-        val ID = id("gradient")
-        val CODEC: MapCodec<GradientTextShader> = RecordCodecBuilder.mapCodec {
+    public companion object {
+        public val ID: Identifier = id("gradient")
+        public val CODEC: MapCodec<GradientTextShader> = RecordCodecBuilder.mapCodec {
             it.group(
                 GradientProvider.CODEC.fieldOf("colors").forGetter { it.gradient },
                 EnumCodec.forKCodec(GradientDirection.entries.toTypedArray()).optionalFieldOf("direction", GradientDirection.RIGHT)
@@ -138,7 +139,7 @@ class GradientTextShader(val gradient: GradientProvider, val gradientDirection: 
             ).apply(it, ::GradientTextShader)
         }
 
-        val pipelineCreator: (GradientTextShader, Font.DisplayMode?, Boolean) -> PipelineResult = pipelineCreator0
+        private val pipelineCreator: (GradientTextShader, Font.DisplayMode?, Boolean) -> PipelineResult = pipelineCreator0
     }
 
     override fun equals(other: Any?): Boolean {

@@ -57,8 +57,8 @@ public enum class PrideShader(colors: List<Int>, private val shader: GradientTex
         colors.toMutableList().apply { if (size > 1) addLast(first()) },
     )
 
-    public fun withDirectionAndSpeed(direction: GradientDirection = GradientDirection.RIGHT, speed: Float = 1f): GradientTextShader {
-        return GradientTextShader(getColors(), direction, speed)
+    public fun withDirectionAndSpeed(direction: GradientDirection = GradientDirection.RIGHT, speed: Float = 1f): GradientShader {
+        return GradientShader(getColors(), direction, speed)
     }
 
     //@PreInitModule

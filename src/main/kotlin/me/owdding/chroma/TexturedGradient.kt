@@ -10,12 +10,12 @@ import org.joml.Vector4f
 
 public object TexturedGradient {
 
-    public fun guiTexturedGradient(gradient: GradientShader) {
-        guiTexturedGradient(gradient.speed, gradient.direction, gradient.grayscale, gradient.provider)
+    public fun guiTexturedGradient(gradient: GradientShader): RenderPipeline {
+        return guiTexturedGradient(gradient.speed, gradient.direction, gradient.grayscale, gradient.provider)
     }
 
-    public fun guiTexturedGradient(speed: Float = 1f, direction: GradientDirection = GradientDirection.RIGHT, colors: List<Int>) {
-        guiTexturedGradient(speed, direction) { colors }
+    public fun guiTexturedGradient(speed: Float = 1f, direction: GradientDirection = GradientDirection.RIGHT, colors: List<Int>): RenderPipeline {
+        return guiTexturedGradient(speed, direction) { colors }
     }
 
     public fun guiTexturedGradient(

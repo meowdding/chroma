@@ -37,6 +37,9 @@ public data class GradientShader(
         grayscale: Boolean = false
     ) : this({ colors.toList() }, direction, speed, grayscale)
 
+    // TODO: Replace gradienttextshader with this
+    public fun asTextShader(): GradientTextShader = GradientTextShader(provider, direction, speed)
+
     public companion object {
         public val CODEC: Codec<GradientShader> = MeowddingChromaCodecs.getCodec<GradientShader>()
     }

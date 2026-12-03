@@ -42,7 +42,7 @@ public data class GradientShader(
     }
 }
 
-fun interface GradientProvider : MemoizeExtractor {
+public fun interface GradientProvider : MemoizeExtractor {
     public fun getColors(): List<Int>
 
     public companion object {

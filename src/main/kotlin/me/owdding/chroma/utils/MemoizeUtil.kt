@@ -2,8 +2,8 @@ package me.owdding.chroma.utils
 
 import java.util.concurrent.ConcurrentHashMap
 
-interface MemoizeExtractor {
-    fun cacheType(): Any?
+public interface MemoizeExtractor {
+    public fun cacheType(): Any?
 }
 
 internal object MemoizeUtil {

@@ -23,6 +23,8 @@ private val TEXT_RENDER_TYPE_CACHE: (PipelineResult, Identifier, Font.DisplayMod
                     setOitPipelines(pipeline.second ?: return@apply)
                 }
                 //? }
+                //? if <= 26.1
+                //.bufferSize(786432)
                 .useLightmap()
                 .sortOnUpload()
                 .withTexture("Sampler0", texture)

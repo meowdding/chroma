@@ -1,8 +1,7 @@
-#version 330
-#extension GL_ARB_separate_shader_objects : require
+#version 150
 
-#include <minecraft:globals.glsl>
-#include <minecraft:dynamictransforms.glsl>
+#moj_import <minecraft:globals.glsl>
+#moj_import <minecraft:dynamictransforms.glsl>
 
 uniform sampler2D Sampler0;
 
@@ -10,10 +9,10 @@ const vec4 colors[] = COLORS;
 const vec2 direction = DIRECTION;
 const float speed = SPEED;
 
-layout(location = 0) in vec2 texCoord0;
-layout(location = 1) in vec4 vertexColor;
+in vec4 vertexColor;
+in vec2 texCoord0;
 
-layout(location = 0) out vec4 fragColor;
+out vec4 fragColor;
 
 vec4 SMOOTHY(float x) {
     x *= (colors.length() - 1);
@@ -21,7 +20,7 @@ vec4 SMOOTHY(float x) {
 }
 
 void main() {
-    #ifdef IS_GRAYSCALE
+    #ifdef GRAYSCALE
     vec4 texColor = texture(Sampler0, texCoord0).rrrr;
     #else
     vec4 texColor = texture(Sampler0, texCoord0);
@@ -32,6 +31,8 @@ void main() {
     }
 
     vec4 color = texColor * vertexColor * ColorModulator;
+
+    vec4 finalColor = color;
 
     if (length(color.rgb) != 0.0) {
         vec2 coords = gl_FragCoord.xy;

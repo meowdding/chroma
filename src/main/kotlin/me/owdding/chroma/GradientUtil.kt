@@ -2,6 +2,7 @@ package me.owdding.chroma
 
 import com.mojang.serialization.Codec
 import me.owdding.chroma.generated.MeowddingChromaCodecs
+import me.owdding.chroma.utils.MemoizeExtractor
 import me.owdding.ktcodecs.GenerateCodec
 import me.owdding.ktcodecs.IncludedCodec
 import org.joml.Vector2f
@@ -41,7 +42,7 @@ public data class GradientShader(
     }
 }
 
-public fun interface GradientProvider {
+fun interface GradientProvider : MemoizeExtractor {
     public fun getColors(): List<Int>
 
     public companion object {
@@ -51,6 +52,8 @@ public fun interface GradientProvider {
             { it.getColors() },
         )
     }
+
+    override fun cacheType(): Any? = getColors()
 }
 
 public enum class GradientDirection(public val vec: Vector2f) {

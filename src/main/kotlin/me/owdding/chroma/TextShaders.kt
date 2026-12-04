@@ -53,9 +53,7 @@ public enum class PrideShader(colors: List<Int>, private val shader: GradientTex
 
     override val id: Identifier = MeowddingChroma.id("named_gradient")
 
-    constructor(vararg colors: Int) : this(
-        colors.toMutableList().apply { if (size > 1) addLast(first()) },
-    )
+    constructor(vararg colors: Int) : this(colors.toList())
 
     public fun withDirectionAndSpeed(direction: GradientDirection = GradientDirection.RIGHT, speed: Float = 1f): GradientShader {
         return GradientShader(getColors(), direction, speed)

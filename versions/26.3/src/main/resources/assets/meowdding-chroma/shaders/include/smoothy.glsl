@@ -5,8 +5,8 @@ const vec2 direction = DIRECTION;
 const float speed = SPEED;
 
 vec4 SMOOTHY(float x) {
-    x *= (colors.length() - 1);
-    return mix(colors[int(x)], colors[int(x) + 1], smoothstep(0.0, 1.0, fract(x)));
+    x *= (colors.length());
+    return mix(colors[int(x)], colors[int(mod(int(x) + 1, colors.length()))], smoothstep(0.0, 1.0, fract(x)));
 }
 
 vec4 calculate_gradient_color(vec2 coords) {

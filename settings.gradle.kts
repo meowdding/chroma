@@ -15,7 +15,7 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-val versions = listOf("26.3", "26.2", "26.1", "1.21.11")
+val versions = listOf("26.3", "26.2", "26.1"/*, "1.21.11"*/)
 
 stonecutter {
     create(rootProject) {

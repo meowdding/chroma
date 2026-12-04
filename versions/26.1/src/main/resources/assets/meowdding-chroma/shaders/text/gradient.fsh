@@ -10,9 +10,6 @@ precision highp int;
 
 uniform sampler2D Sampler0;
 
-const vec2 direction = DIRECTION;
-const float speed = SPEED;
-
 in float sphericalVertexDistance;
 in float cylindricalVertexDistance;
 in vec4 vertexColor;
@@ -36,8 +33,7 @@ void main() {
     vec4 finalColor = vertexColor;
 
     if (length(finalColor.rgb) != 0.0) {
-        vec2 coords = gl_FragCoord.xy;
-        finalColor = vec4(SMOOTHY(float(int(length(coords + (direction * GameTime * 24000 * speed) * 2)) % 500) / 500.0).rgb, 1) * vertexColor;
+        finalColor = calculate_gradient_color(gl_FragCoord.xy) * vertexColor;
     }
 
     fragColor = apply_fog(

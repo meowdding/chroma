@@ -7,9 +7,6 @@
 
 uniform sampler2D Sampler0;
 
-const vec2 direction = DIRECTION;
-const float speed = SPEED;
-
 in vec4 vertexColor;
 out vec4 fragColor;
 
@@ -21,8 +18,7 @@ void main() {
     vec4 color = vertexColor * ColorModulator;
 
     if (length(color.rgb) != 0.0) {
-        vec2 coords = gl_FragCoord.xy;
-        color = vec4(SMOOTHY(float(int(length(coords + (direction * GameTime * 24000 * speed) * 2)) % 500) / 500.0).rgb, 1) * color;
+        color = calculate_gradient_color(gl_FragCoord.xy) * color;
     }
 
     fragColor = color;

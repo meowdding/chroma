@@ -13,9 +13,6 @@
 
 uniform sampler2D Sampler0;
 
-const vec2 direction = DIRECTION;
-const float speed = SPEED;
-
 #if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)
 layout(location = 0) in float sphericalVertexDistance;
 layout(location = 1) in float cylindricalVertexDistance;
@@ -65,8 +62,7 @@ void main() {
     vec4 finalColor = color;
 
     if (length(finalColor.rgb) != 0.0) {
-        vec2 coords = gl_FragCoord.xy;
-        finalColor = vec4(SMOOTHY(float(int(length(coords + (direction * GameTime * 24000 * speed) * 2)) % 500) / 500.0).rgb, 1) * vertexColor;
+        finalColor = calculate_gradient_color(gl_FragCoord.xy) * vertexColor;
     }
 
     #ifdef OIT_ALPHA_ONLY

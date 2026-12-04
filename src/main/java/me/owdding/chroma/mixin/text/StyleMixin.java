@@ -1,4 +1,4 @@
-package me.owdding.chroma.mixin;
+package me.owdding.chroma.mixin.text;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

@@ -1,4 +1,4 @@
-package me.owdding.chroma.mixin;
+package me.owdding.chroma.mixin.text;
 
 import me.owdding.chroma.TextShaders;
 import me.owdding.chroma.accessor.FontPipelineHolder;

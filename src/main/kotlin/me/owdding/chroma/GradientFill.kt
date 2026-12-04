@@ -6,6 +6,7 @@ import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import me.owdding.chroma.MeowddingChroma.id
 import me.owdding.chroma.utils.MemoizeUtil
 import me.owdding.chroma.utils.withShaderDefine
+import me.owdding.chroma.utils.withUniform
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.navigation.ScreenPosition
 import net.minecraft.client.gui.navigation.ScreenRectangle
@@ -74,6 +75,7 @@ public object GradientFill {
                 )
                 .withShaderDefine("DIRECTION", direction.vec)
                 .withShaderDefine("SPEED", speed)
+                .withUniform("MeowddingChromaUniform")
                 .build(),
         )
     }

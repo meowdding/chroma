@@ -19,6 +19,7 @@ import org.joml.Vector4f
 import java.util.Optional
 import com.mojang.renderpearl.api.pipeline.ColorTargetState
 import com.mojang.renderpearl.api.pipeline.UniformType
+import me.owdding.chroma.utils.withUniform
 
 //? if >= 26.3
 import net.minecraft.client.renderer.oit.OitPipelineSet
@@ -51,6 +52,7 @@ private fun RenderPipeline.Builder.applyShaderParams(shader: GradientTextShader,
                 else -> {}
             }
         }
+        .withUniform("MeowddingChromaUniform")
         .withShaderDefine(
             "COLORS",
             shader.gradient

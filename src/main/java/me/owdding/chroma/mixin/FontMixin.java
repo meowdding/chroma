@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class FontMixin {
 
     @Unique
-    private final int meowddinglib$shadow = ARGB.scaleRGB(0xFFFFFFFF, 0.25f);
+    private final int meowddingchroma$shadow = ARGB.scaleRGB(0xFFFFFFFF, 0.25f);
 
     @Inject(method = "addGlyph", at = @At("HEAD"))
     private void applyGlyph(
@@ -81,6 +81,6 @@ public class FontMixin {
         if (shadow != null && !shadow && !shader.getUseWhite()) {
             return original;
         }
-        return ARGB.color(ARGB.alpha(original), meowddinglib$shadow);
+        return ARGB.color(ARGB.alpha(original), meowddingchroma$shadow);
     }
 }

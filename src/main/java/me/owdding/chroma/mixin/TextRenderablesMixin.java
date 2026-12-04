@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class TextRenderablesMixin {
 
     @WrapMethod(method = "guiPipeline")
-    private RenderPipeline meowddinglib$usePipeline(Operation<RenderPipeline> original) {
+    private RenderPipeline meowddingchroma$usePipeline(Operation<RenderPipeline> original) {
         var holder = FontPipelineHolder.getHolder(this);
         var pipeline = holder != null ? holder.meowddingchroma$getPipeline() : null;
         if (pipeline == null) {
@@ -33,7 +33,7 @@ public class TextRenderablesMixin {
         method = "renderType",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/font/GlyphRenderTypes;select(Lnet/minecraft/client/gui/Font$DisplayMode;)Lnet/minecraft/client/renderer/rendertype/RenderType;")
     )
-    private RenderType meowddinglib$usePipeline(GlyphRenderTypes instance, Font.DisplayMode displayMode, Operation<RenderType> original) {
+    private RenderType meowddingchroma$usePipeline(GlyphRenderTypes instance, Font.DisplayMode displayMode, Operation<RenderType> original) {
         var holder = FontPipelineHolder.getHolder(this);
         var pipeline = holder != null ? holder.meowddingchroma$getPipeline() : null;
 

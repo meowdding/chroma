@@ -4,6 +4,7 @@ import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import me.owdding.chroma.MeowddingChroma.id
 import me.owdding.chroma.utils.MemoizeUtil
 import me.owdding.chroma.utils.withShaderDefine
+import me.owdding.chroma.utils.withUniform
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.util.ARGB
 import org.joml.Vector4f
@@ -40,6 +41,7 @@ public object TexturedGradient {
                 )
                 .withShaderDefine("DIRECTION", direction.vec)
                 .withShaderDefine("SPEED", speed)
+                .withUniform("MeowddingChromaUniform")
                 .apply {
                     if (grayscale) withShaderDefine("GRAYSCALE")
                 }

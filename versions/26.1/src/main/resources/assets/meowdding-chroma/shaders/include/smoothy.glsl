@@ -1,4 +1,6 @@
-#moj_import <minecraft:globals.glsl>
+layout(std140) uniform MeowddingChromaUniform {
+    int systemtime;
+};
 
 const vec4 colors[] = COLORS;
 const vec2 direction = DIRECTION;
@@ -10,6 +12,6 @@ vec4 SMOOTHY(float x) {
 }
 
 vec4 calculate_gradient_color(vec2 coords) {
-    vec3 smoothy = SMOOTHY(float(int(length(coords + (direction * GameTime * 24000 * speed) * 2)) % 500) / 500.0).rgb;
+    vec3 smoothy = SMOOTHY(float(int(length(coords + direction * systemtime * speed * 0.075)) % 500) / 500.0).rgb;
     return vec4(smoothy, 1);
 }

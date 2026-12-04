@@ -1,6 +1,8 @@
 #version 150
 precision highp int;
 
+#moj_import <meowdding-chroma:smoothy.glsl>
+
 #moj_import <minecraft:dynamictransforms.glsl>
 #moj_import <minecraft:projection.glsl>
 #moj_import <minecraft:globals.glsl>
@@ -8,7 +10,6 @@ precision highp int;
 
 uniform sampler2D Sampler0;
 
-const vec4 colors[] = COLORS;
 const vec2 direction = DIRECTION;
 const float speed = SPEED;
 
@@ -21,11 +22,6 @@ out vec4 fragColor;
 
 float from8Bit(int color) {
     return float(color) / 255.0;
-}
-
-vec4 SMOOTHY(float x) {
-    x *= (colors.length() - 1);
-    return mix(colors[int(x)], colors[int(x) + 1], smoothstep(0.0, 1.0, fract(x)));
 }
 
 float clampZeroOne(float value) {

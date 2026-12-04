@@ -1,6 +1,8 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
+#include <meowdding-chroma:smoothy.glsl>
+
 #if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)
 #include <minecraft:fog.glsl>
 #endif
@@ -11,7 +13,6 @@
 
 uniform sampler2D Sampler0;
 
-const vec4 colors[] = COLORS;
 const vec2 direction = DIRECTION;
 const float speed = SPEED;
 
@@ -26,11 +27,6 @@ layout(location = 3) in vec2 texCoord0;
 #ifndef OIT_ALPHA_ONLY
 layout(location = 0) out vec4 fragColor;
 #endif
-
-vec4 SMOOTHY(float x) {
-    x *= (colors.length() - 1);
-    return mix(colors[int(x)], colors[int(x) + 1], smoothstep(0.0, 1.0, fract(x)));
-}
 
 vec4 calculateFinalColor(vec4 color) {
     #ifdef OIT_ACCUMULATE

@@ -1,11 +1,12 @@
 #version 330
 
-//!moj_import <minecraft:globals.glsl>
-//!moj_import <minecraft:dynamictransforms.glsl>
+#moj_import <meowdding-chroma:smoothy.glsl>
+
+#moj_import <minecraft:globals.glsl>
+#moj_import <minecraft:dynamictransforms.glsl>
 
 uniform sampler2D Sampler0;
 
-const vec4 colors[] = COLORS;
 const vec2 direction = DIRECTION;
 const float speed = SPEED;
 
@@ -13,11 +14,6 @@ in vec4 vertexColor;
 in vec2 texCoord0;
 
 out vec4 fragColor;
-
-vec4 SMOOTHY(float x) {
-    x *= (colors.length() - 1);
-    return mix(colors[int(x)], colors[int(x) + 1], smoothstep(0.0, 1.0, fract(x)));
-}
 
 void main() {
     #ifdef GRAYSCALE

@@ -1,20 +1,16 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
+#include <meowdding-chroma:smoothy.glsl>
+
 #include <minecraft:globals.glsl>
 #include <minecraft:dynamictransforms.glsl>
 
-const vec4 colors[] = COLORS;
 const vec2 direction = DIRECTION;
 const float speed = SPEED;
 
 layout(location = 0) in vec4 vertexColor;
 layout(location = 0) out vec4 fragColor;
-
-vec4 SMOOTHY(float x) {
-    x *= (colors.length() - 1);
-    return mix(colors[int(x)], colors[int(x) + 1], smoothstep(0.0, 1.0, fract(x)));
-}
 
 void main() {
     if (vertexColor.a < 0.1) {

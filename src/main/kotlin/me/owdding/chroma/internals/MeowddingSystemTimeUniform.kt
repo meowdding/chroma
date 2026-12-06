@@ -1,4 +1,4 @@
-package me.owdding.chroma
+package me.owdding.chroma.internals
 
 import com.mojang.blaze3d.buffers.Std140Builder
 import com.mojang.blaze3d.buffers.Std140SizeCalculator

@@ -2,12 +2,16 @@ package me.owdding.chroma
 
 import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import com.mojang.serialization.Codec
+import me.owdding.chroma.MeowddingChroma.id
 import me.owdding.chroma.generated.MeowddingChromaCodecs
+import me.owdding.chroma.internals.TextGradientPipelineUtils
 import me.owdding.chroma.utils.MemoizeExtractor
 import me.owdding.chroma.utils.withShaderDefine
 import me.owdding.chroma.utils.withUniform
 import me.owdding.ktcodecs.GenerateCodec
 import me.owdding.ktcodecs.IncludedCodec
+import net.minecraft.client.gui.Font
+import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
 import org.joml.Vector2f
 import org.joml.Vector4f
@@ -29,7 +33,7 @@ public data class GradientShader(
     val speed: Float = 1f,
     val width: Float = 1f,
     val grayscale: Boolean = false,
-) {
+) : TextShader {
     public constructor(
         colors: List<Int>,
         direction: GradientDirection = GradientDirection.RIGHT,
@@ -46,8 +50,6 @@ public data class GradientShader(
         grayscale: Boolean = false
     ) : this({ colors.toList() }, direction, speed, width, grayscale)
 
-    // TODO: Replace gradienttextshader with this
-    public fun asTextShader(): GradientTextShader = GradientTextShader(provider, direction, speed)
 
     public override fun equals(other: Any?): Boolean {
         if (this === other) return true
@@ -69,6 +71,12 @@ public data class GradientShader(
         result = 31 * result + direction.hashCode()
         return result
     }
+
+    override val id: Identifier = id("gradient")
+    override val pipeline: (Font.DisplayMode?, Boolean) -> PipelineResult = { mode, _ -> TextGradientPipelineUtils.pipelineCreator0(this, mode) }
+
+    override val useWhite: Boolean get() = true
+    override val hasShadow: Boolean get() = true
 
     public companion object {
         public val CODEC: Codec<GradientShader> = MeowddingChromaCodecs.getCodec<GradientShader>()

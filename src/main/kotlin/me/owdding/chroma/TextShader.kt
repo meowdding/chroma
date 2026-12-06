@@ -59,7 +59,6 @@ public typealias PipelineResult = Pair<RenderPipeline, OitPipelineSet?>
 //? else
 //public  typealias PipelineResult = RenderPipeline
 
-
 public interface TextShader {
 
     public val id: Identifier

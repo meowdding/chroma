@@ -39,7 +39,7 @@ object MeowddingChromaTest : ClientModInitializer {
                 Component.literal("Lorem ipsum dolor sit amet, consetetur sadipscing elitr,")
                     .withStyle(ChatFormatting.OBFUSCATED) to PrideShader.LESBIAN.withDirectionAndSpeed(UP_RIGHT, 1f),
             ).entries.forEach { (str, shader) ->
-                graphics.text(font, str.withTextShader(shader.asTextShader()), 10, y, -1)
+                graphics.text(font, str.withTextShader(shader), 10, y, -1)
                 y += font.lineHeight
             }
 

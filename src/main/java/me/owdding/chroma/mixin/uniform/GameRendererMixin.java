@@ -1,6 +1,6 @@
 package me.owdding.chroma.mixin.uniform;
 
-import me.owdding.chroma.MeowddingSystemTimeUniform;
+import me.owdding.chroma.internals.MeowddingSystemTimeUniform;
 import net.minecraft.client.renderer.GameRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

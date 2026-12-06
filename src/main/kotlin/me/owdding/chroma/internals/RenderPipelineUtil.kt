@@ -53,5 +53,5 @@ internal fun RenderPipeline.Builder.withUniform(name: String): RenderPipeline.Bu
     //? if >= 26.2
     this.withBindGroupLayout(BindGroupLayout.builder().withUniform(name, UNIFORM_BUFFER).build())
     //? else
-    //this.withUniform(name, UniformType.UNIFORM_BUFFER)
+    //this.withUniform(name, UNIFORM_BUFFER)
 }

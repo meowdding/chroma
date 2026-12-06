@@ -9,6 +9,7 @@ import me.owdding.chroma.textShader
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements
+import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
@@ -21,11 +22,19 @@ object MeowddingChromaTest : ClientModInitializer {
             var y = 14
 
             mapOf(
-                "Lorem ipsum dolor sit amet, consetetur sadipscing elitr," to PrideShader.RAINBOW.withDirectionAndSpeed(),
-                "sed diam nonumy eirmod tempor invidunt ut labore et dolore" to PrideShader.BISEXUAL.withDirectionAndSpeed(DOWN, 4f),
-                "magna aliquyam erat, sed diam voluptua." to PrideShader.ASEXUAL.withDirectionAndSpeed(DOWN_RIGHT, 10f),
+                Component.literal("Lorem ipsum dolor sit amet, consetetur sadipscing elitr,") to PrideShader.RAINBOW.withDirectionAndSpeed(),
+                Component.literal("sed diam nonumy eirmod tempor invidunt ut labore et dolore")
+                    .withStyle(ChatFormatting.ITALIC) to PrideShader.BISEXUAL.withDirectionAndSpeed(DOWN, 4f),
+                Component.literal("magna aliquyam erat, sed diam voluptua.")
+                    .withStyle(ChatFormatting.BOLD) to PrideShader.ASEXUAL.withDirectionAndSpeed(GradientDirection.DOWN_RIGHT, 10f),
+                Component.literal("At vero eos et accusam et justo duo dolores et ea rebum.")
+                    .withStyle(ChatFormatting.STRIKETHROUGH) to PrideShader.TRANS.withDirectionAndSpeed(UP, 3f),
+                Component.literal("Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.")
+                    .withStyle(ChatFormatting.UNDERLINE) to PrideShader.PANSEXUAL.withDirectionAndSpeed(LEFT, 2f),
+                Component.literal("Lorem ipsum dolor sit amet, consetetur sadipscing elitr,")
+                    .withStyle(ChatFormatting.OBFUSCATED) to PrideShader.LESBIAN.withDirectionAndSpeed(UP_RIGHT, 1f),
             ).entries.forEach { (str, shader) ->
-                graphics.text(font, Component.literal(str).apply { textShader = shader.asTextShader() }, 10, y, -1)
+                graphics.text(font, str.apply { textShader = shader.asTextShader() }, 10, y, -1)
                 y += font.lineHeight
             }
 
@@ -35,11 +44,12 @@ object MeowddingChromaTest : ClientModInitializer {
                 graphics.animatedGradient(
                     10,
                     y,
-                    100,
+                    300,
                     20,
-                    3f,
-                    GradientDirection.entries[index % (GradientDirection.entries.size - 1)],
                     entry.getColors(),
+                    GradientDirection.entries[index % (GradientDirection.entries.size - 1)],
+                    2f,
+                    index.toFloat().plus(1) * 0.33f,
                 )
                 y += 21
             }

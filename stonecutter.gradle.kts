@@ -1,7 +1,10 @@
 import dev.kikugie.stonecutter.build.config.ReplacementContainer
+import org.gradle.api.publish.internal.component.DefaultAdhocSoftwareComponent
+import org.gradle.kotlin.dsl.support.serviceOf
 
 plugins {
     alias(libs.plugins.kotlin.symbol.processor) apply false
+    `maven-publish`
 }
 
 stonecutter active "26.3"
@@ -99,3 +102,68 @@ stonecutter parameters {
         }
     }
 }
+
+//<editor-fold desc="Publishing setup">
+evaluationDependsOnChildren()
+
+val componentFactory = project.serviceOf<SoftwareComponentFactory>()
+val sbapiComponent = componentFactory.adhoc("sbapi")
+val minecraftVersionAttribute = Attribute.of("net.minecraft.version", String::class.java)
+val remappedAttribute = Attribute.of("net.fabricmc.remapped", String::class.java)
+
+stonecutter.versions.forEach { (project, version) ->
+    val gradleFriendlyVersion = version.replace(".", "")
+    val project = project(project)
+
+    // we don't want to publish the dummy version
+    //if (project.isDummy()) return@forEach
+
+    val java = project.components.getByName<DefaultAdhocSoftwareComponent>("java")
+    java.usages.forEach { context ->
+        val config = configurations.create(gradleFriendlyVersion + "_" + context.name) {
+            isCanBeResolved = false
+            isCanBeConsumed = true
+
+            attributes.addAllLater(context.attributes)
+            outgoing.artifacts.addAll(context.artifacts)
+            dependencies.addAll( context.dependencies)
+            dependencyConstraints.addAll(context.dependencyConstraints)
+
+
+            outgoing.capability("me.owdding:chroma-$version:${rootProject.version}")
+            outgoing.capability("me.owdding:chroma:${rootProject.version}")
+        }
+        sbapiComponent.addVariantsFromConfiguration(config) {
+            mapToOptional()
+        }
+    }
+}
+
+publishing {
+    publications {
+        create("meowdding-chroma", MavenPublication::class.java) {
+            artifactId = "chroma"
+            from(sbapiComponent)
+            pom {
+                name.set("chroma")
+                url.set("https://github.com/meowdding/chroma")
+
+                scm {
+                    connection.set("git:https://github.com/meowdding/chroma")
+                    developerConnection.set("git:https://github.com/meowdding/chroma")
+                    url.set("https://github.com/meowdding/chroma")
+                }
+            }
+        }
+    }
+    repositories {
+        maven {
+            setUrl("https://maven.teamresourceful.com/repository/thatgravyboat/")
+            credentials {
+                username = System.getenv("MAVEN_USER") ?: providers.gradleProperty("maven_username").orNull
+                password = System.getenv("MAVEN_PASS") ?: providers.gradleProperty("maven_password").orNull
+            }
+        }
+    }
+}
+//</editor-fold>

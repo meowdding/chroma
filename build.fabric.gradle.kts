@@ -25,7 +25,7 @@ loom {
     fabricModJsonPath = rootProject.file("src/main/resources/fabric.mod.json")
     accessWidenerPath = sc.process(
         rootProject.file("src/main/resources/meowdding-chroma.ct"),
-        "build/processed.ct"
+        "build/processed.ct",
     )
 
     decompilerOptions.named("vineflower") {
@@ -59,7 +59,7 @@ repositories {
         "com.teamresourceful",
         "tech.thatgravyboat",
         "me.owdding",
-        "com.terraformersmc"
+        "com.terraformersmc",
     )
 }
 
@@ -141,4 +141,16 @@ ksp {
 autoMixins {
     mixinPackage = "me.owdding.chroma.mixin"
     projectName = "meowdding-chroma"
+}
+
+tasks.named<Jar>("jar") {
+    archiveClassifier = "${stonecutter.current.version}-main"
+}
+
+tasks.named<Jar>("sourcesJar") {
+    archiveClassifier = "${stonecutter.current.version}-sources"
+}
+
+tasks.withType<Jar> {
+    archiveBaseName = "meowdding-chroma"
 }

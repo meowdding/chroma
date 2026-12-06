@@ -5,14 +5,19 @@ import me.owdding.chroma.GradientFill.animatedGradient
 import me.owdding.chroma.MeowddingChroma.id
 import me.owdding.chroma.PrideShader
 import me.owdding.chroma.TexturedGradient
-import me.owdding.chroma.textShader
+import me.owdding.chroma.withTextShader
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
+import net.minecraft.util.Mth
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.sin
 
 object MeowddingChromaTest : ClientModInitializer {
     override fun onInitializeClient() {
@@ -34,7 +39,7 @@ object MeowddingChromaTest : ClientModInitializer {
                 Component.literal("Lorem ipsum dolor sit amet, consetetur sadipscing elitr,")
                     .withStyle(ChatFormatting.OBFUSCATED) to PrideShader.LESBIAN.withDirectionAndSpeed(UP_RIGHT, 1f),
             ).entries.forEach { (str, shader) ->
-                graphics.text(font, str.apply { textShader = shader.asTextShader() }, 10, y, -1)
+                graphics.text(font, str.withTextShader(shader.asTextShader()), 10, y, -1)
                 y += font.lineHeight
             }
 
@@ -58,6 +63,26 @@ object MeowddingChromaTest : ClientModInitializer {
 
             val texture = Identifier.fromNamespaceAndPath("meowdding-chroma-testmod", "background")
             graphics.blitSprite(TexturedGradient.guiTexturedGradient(PrideShader.RAINBOW.withDirectionAndSpeed()), texture, 10, y, 30, 15)
+
+            bounce(graphics)
         }
+    }
+
+    private fun bounce(graphics: GuiGraphicsExtractor) {
+        val instance = Minecraft.getInstance()
+        val font = instance.font
+
+        val current = System.currentTimeMillis()
+        val time = (current % 60000L) / 1000f
+
+        val text = Component.literal("Bounce Bounce").withTextShader(PrideShader.RAINBOW)
+
+        val maxX = (instance.window.guiScaledWidth - font.width(text)).toFloat()
+        val maxY = (instance.window.guiScaledHeight - font.lineHeight).toFloat()
+
+        val x = Mth.lerp(abs(sin(time * 0.5)).toFloat(), 0f, maxX).toInt()
+        val y = Mth.lerp(abs(cos(time * 0.3)).toFloat(), 0f, maxY).toInt()
+
+        graphics.text(font, text, x, y, -1)
     }
 }

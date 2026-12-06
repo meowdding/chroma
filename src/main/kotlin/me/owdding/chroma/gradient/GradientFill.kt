@@ -1,11 +1,14 @@
-package me.owdding.chroma
+package me.owdding.chroma.gradient
 
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.VertexConsumer
 import com.mojang.renderpearl.api.pipeline.RenderPipeline
-import me.owdding.chroma.GradientShader.Companion.appendGradient
 import me.owdding.chroma.MeowddingChroma.id
-import me.owdding.chroma.utils.MemoizeUtil
+import me.owdding.chroma.gradient.util.GradientDirection
+import me.owdding.chroma.gradient.util.GradientProvider
+import me.owdding.chroma.gradient.util.GradientShader
+import me.owdding.chroma.gradient.util.GradientShader.Companion.appendGradient
+import me.owdding.chroma.internals.MemoizeUtil
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.navigation.ScreenPosition
 import net.minecraft.client.gui.navigation.ScreenRectangle
@@ -19,7 +22,7 @@ public object GradientFill {
     public fun GuiGraphicsExtractor.animatedGradient(
         x: Int, y: Int,
         width: Int, height: Int,
-        colors: List<Int>, direction: GradientDirection = GradientDirection.RIGHT, speed: Float = 1f, chromaWidth: Float = 1f,
+        colors: List<Int>, direction: GradientDirection = RIGHT, speed: Float = 1f, chromaWidth: Float = 1f,
     ) {
         animatedGradient(x, y, width, height, GradientShader(colors, direction, speed, chromaWidth))
     }
@@ -27,7 +30,7 @@ public object GradientFill {
     public fun GuiGraphicsExtractor.animatedGradient(
         x: Int, y: Int,
         width: Int, height: Int,
-        direction: GradientDirection = GradientDirection.RIGHT, speed: Float = 1f, gradientWidth: Float = 1f, colors: GradientProvider,
+        direction: GradientDirection = RIGHT, speed: Float = 1f, gradientWidth: Float = 1f, colors: GradientProvider,
     ) {
         animatedGradient(x, y, width, height, GradientShader(colors, direction, speed, gradientWidth))
     }

@@ -1,7 +1,7 @@
 package me.owdding.chroma.mixin.text;
 
-import me.owdding.chroma.TextShaders;
 import me.owdding.chroma.accessor.FontPipelineHolder;
+import me.owdding.chroma.gradient.TextShaders;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
 import net.minecraft.client.renderer.state.gui.GuiTextRenderState;
 import org.jetbrains.annotations.NotNull;

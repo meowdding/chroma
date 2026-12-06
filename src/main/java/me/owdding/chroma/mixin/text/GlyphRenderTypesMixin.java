@@ -2,10 +2,10 @@ package me.owdding.chroma.mixin.text;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import me.owdding.chroma.TextShader;
-import me.owdding.chroma.TextShaderKt;
-import me.owdding.chroma.TextShaders;
 import me.owdding.chroma.accessor.FontPipelineHolder;
+import me.owdding.chroma.gradient.TextShader;
+import me.owdding.chroma.gradient.TextShaderKt;
+import me.owdding.chroma.gradient.TextShaders;
 import me.owdding.chroma.helper.TextShaderRenderTypeHolder;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.font.GlyphRenderTypes;

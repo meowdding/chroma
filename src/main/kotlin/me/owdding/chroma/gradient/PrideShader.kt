@@ -1,42 +1,10 @@
-package me.owdding.chroma
+package me.owdding.chroma.gradient
 
-import com.mojang.serialization.Codec
-import com.mojang.serialization.MapCodec
-import net.minecraft.client.gui.GuiGraphicsExtractor
+import me.owdding.chroma.MeowddingChroma
+import me.owdding.chroma.gradient.util.GradientDirection
+import me.owdding.chroma.gradient.util.GradientProvider
+import me.owdding.chroma.gradient.util.GradientShader
 import net.minecraft.resources.Identifier
-import org.jetbrains.annotations.ApiStatus
-
-public object TextShaders {
-
-    public var activeShader: TextShader? = null
-        @JvmStatic get
-        @JvmStatic @ApiStatus.Internal set
-
-    public fun GuiGraphicsExtractor.withTextShader(shader: TextShader?, action: () -> Unit): Unit = pushPop(shader, action)
-
-    public fun pushPop(shader: TextShader?, action: () -> Unit) {
-        activeShader = shader
-        action()
-        activeShader = null
-    }
-
-    private val codecRegistry by lazy {
-        val registry = mutableMapOf<Identifier, MapCodec<out TextShader>>()
-        //RegisterTextShaderEvent(registry).post(SkyBlockAPI.eventBus)
-        registry
-    }
-
-    public val CODEC: Codec<TextShader> = Identifier.CODEC.dispatch({ it.id }, { codecRegistry[it]!! })
-
-    /*@Subscription
-    private fun register(event: RegisterTextShaderEvent) {
-        event.register(GradientTextShader.ID, GradientTextShader.CODEC)
-
-        Text.of {
-            this.textShader = PrideShader.BISEXUAL
-        }
-    }*/
-}
 
 public enum class PrideShader(colors: List<Int>, private val shader: GradientShader = GradientShader(colors)) : TextShader by shader, GradientProvider by shader.provider {
     RAINBOW(0xFF0000, 0xFF7F00, 0xFFFF00, 0x00FF00, 0x0000FF, 0x4B0082, 0x8B00FF),
@@ -54,7 +22,7 @@ public enum class PrideShader(colors: List<Int>, private val shader: GradientSha
 
     constructor(vararg colors: Int) : this(colors.toList())
 
-    public fun withDirectionAndSpeed(direction: GradientDirection = GradientDirection.RIGHT, speed: Float = 1f): GradientShader {
+    public fun withDirectionAndSpeed(direction: GradientDirection = RIGHT, speed: Float = 1f): GradientShader {
         return GradientShader(getColors(), direction, speed)
     }
 

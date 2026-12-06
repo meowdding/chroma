@@ -2,8 +2,8 @@ package me.owdding.chroma.mixin.testmod;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import me.owdding.chroma.PrideShader;
-import me.owdding.chroma.TextShaderKt;
+import me.owdding.chroma.gradient.PrideShader;
+import me.owdding.chroma.gradient.TextShaderKt;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;

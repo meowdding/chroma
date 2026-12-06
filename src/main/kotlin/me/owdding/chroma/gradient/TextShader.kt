@@ -1,7 +1,7 @@
-package me.owdding.chroma
+package me.owdding.chroma.gradient
 
 import com.mojang.renderpearl.api.pipeline.RenderPipeline
-import me.owdding.chroma.utils.MemoizeUtil
+import me.owdding.chroma.internals.MemoizeUtil
 import net.minecraft.client.gui.Font
 import net.minecraft.client.renderer.rendertype.RenderSetup
 import net.minecraft.client.renderer.rendertype.RenderType
@@ -73,7 +73,7 @@ public interface TextShader {
     *///?}
     public fun getPipelines(mode: Font.DisplayMode?, grayScale: Boolean): PipelineResult = pipeline(mode, grayScale)
 
-    public fun getRenderType(location: Identifier): RenderType = getRenderType(location, Font.DisplayMode.NORMAL, false)
+    public fun getRenderType(location: Identifier): RenderType = getRenderType(location, NORMAL, false)
 
     public fun getRenderType(
         location: Identifier,

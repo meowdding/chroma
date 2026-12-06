@@ -1,19 +1,18 @@
-package me.owdding.chroma
+package me.owdding.chroma.gradient.util
 
 import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import com.mojang.serialization.Codec
 import me.owdding.chroma.MeowddingChroma.id
 import me.owdding.chroma.generated.MeowddingChromaCodecs
+import me.owdding.chroma.gradient.PipelineResult
+import me.owdding.chroma.gradient.TextShader
 import me.owdding.chroma.internals.TextGradientPipelineUtils
-import me.owdding.chroma.utils.MemoizeExtractor
-import me.owdding.chroma.utils.withShaderDefine
-import me.owdding.chroma.utils.withUniform
+import me.owdding.chroma.internals.withShaderDefine
+import me.owdding.chroma.internals.withUniform
 import me.owdding.ktcodecs.GenerateCodec
-import me.owdding.ktcodecs.IncludedCodec
 import net.minecraft.client.gui.Font
 import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
-import org.joml.Vector2f
 import org.joml.Vector4f
 
 /**
@@ -29,14 +28,14 @@ import org.joml.Vector4f
 @GenerateCodec
 public data class GradientShader(
     val provider: GradientProvider,
-    val direction: GradientDirection = GradientDirection.RIGHT,
+    val direction: GradientDirection = RIGHT,
     val speed: Float = 1f,
     val width: Float = 1f,
     val grayscale: Boolean = false,
 ) : TextShader {
     public constructor(
         colors: List<Int>,
-        direction: GradientDirection = GradientDirection.RIGHT,
+        direction: GradientDirection = RIGHT,
         speed: Float = 1f,
         width: Float = 1f,
         grayscale: Boolean = false,
@@ -44,7 +43,7 @@ public data class GradientShader(
 
     public constructor(
         vararg colors: Int,
-        direction: GradientDirection = GradientDirection.RIGHT,
+        direction: GradientDirection = RIGHT,
         speed: Float = 1f,
         width: Float = 1f,
         grayscale: Boolean = false
@@ -95,33 +94,4 @@ public data class GradientShader(
             withShaderDefine("WIDTH", shader.width.coerceAtLeast(0.0001f))
         }
     }
-}
-
-public fun interface GradientProvider : MemoizeExtractor {
-    public fun getColors(): List<Int>
-
-    public companion object {
-        @IncludedCodec
-        public val CODEC: Codec<GradientProvider> = Codec.INT.listOf(1, MAX_VALUE).xmap(
-            { GradientProvider { it } },
-            { it.getColors() },
-        )
-    }
-
-    override fun cacheType(): Any? = getColors()
-}
-
-public enum class GradientDirection(public val vec: Vector2f) {
-    LEFT(Vector2f(1f, 0f)),
-    RIGHT(Vector2f(-1f, 0f)),
-    UP(Vector2f(0f, -1f)),
-    DOWN(Vector2f(0f, 1f)),
-    DOWN_LEFT(Vector2f(1f, 1f)),
-    DOWN_RIGHT(Vector2f(-1f, 1f)),
-    UP_LEFT(Vector2f(1f, -1f)),
-    UP_RIGHT(Vector2f(-1f, -1f)),
-    ;
-
-    private val formattedName = name.lowercase().split("_").joinToString(" ") { it.replaceFirstChar { it.uppercase() } }
-    public override fun toString(): String = formattedName
 }

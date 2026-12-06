@@ -1,6 +1,6 @@
 package me.owdding.chroma.accessor;
 
-import me.owdding.chroma.TextShader;
+import me.owdding.chroma.gradient.TextShader;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import org.jetbrains.annotations.Nullable;

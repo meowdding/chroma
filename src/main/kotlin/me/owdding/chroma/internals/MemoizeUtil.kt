@@ -1,4 +1,4 @@
-package me.owdding.chroma.utils
+package me.owdding.chroma.internals
 
 import java.util.concurrent.ConcurrentHashMap
 

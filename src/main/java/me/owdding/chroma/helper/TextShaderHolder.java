@@ -1,6 +1,6 @@
 package me.owdding.chroma.helper;
 
-import me.owdding.chroma.TextShader;
+import me.owdding.chroma.gradient.TextShader;
 import net.minecraft.network.chat.Style;
 import org.apache.commons.lang3.NotImplementedException;
 

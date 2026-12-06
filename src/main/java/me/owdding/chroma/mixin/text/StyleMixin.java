@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import me.owdding.chroma.TextShader;
+import me.owdding.chroma.gradient.TextShader;
 import me.owdding.chroma.helper.TextShaderHolder;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.FontDescription;

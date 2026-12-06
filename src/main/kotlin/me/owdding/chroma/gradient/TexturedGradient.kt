@@ -1,23 +1,26 @@
-package me.owdding.chroma
+package me.owdding.chroma.gradient
 
 import com.mojang.renderpearl.api.pipeline.RenderPipeline
-import me.owdding.chroma.GradientShader.Companion.appendGradient
 import me.owdding.chroma.MeowddingChroma.id
-import me.owdding.chroma.utils.MemoizeUtil
+import me.owdding.chroma.gradient.util.GradientDirection
+import me.owdding.chroma.gradient.util.GradientProvider
+import me.owdding.chroma.gradient.util.GradientShader
+import me.owdding.chroma.gradient.util.GradientShader.Companion.appendGradient
+import me.owdding.chroma.internals.MemoizeUtil
 import net.minecraft.client.renderer.RenderPipelines
 
 public object TexturedGradient {
 
     public fun guiTexturedGradient(
         colors: List<Int>,
-        direction: GradientDirection = GradientDirection.RIGHT,
+        direction: GradientDirection = RIGHT,
         speed: Float = 1f,
         width: Float = 1f,
         grayscale: Boolean = false,
     ): RenderPipeline = guiTexturedGradient(direction, speed, width, grayscale) { colors }
 
     public fun guiTexturedGradient(
-        direction: GradientDirection = GradientDirection.RIGHT,
+        direction: GradientDirection = RIGHT,
         speed: Float = 1f,
         width: Float = 1f,
         grayscale: Boolean = true,

@@ -1,11 +1,11 @@
 package me.owdding.chroma.test
 
-import me.owdding.chroma.GradientDirection
-import me.owdding.chroma.GradientFill.animatedGradient
 import me.owdding.chroma.MeowddingChroma.id
-import me.owdding.chroma.PrideShader
-import me.owdding.chroma.TexturedGradient
-import me.owdding.chroma.withTextShader
+import me.owdding.chroma.gradient.GradientFill.animatedGradient
+import me.owdding.chroma.gradient.PrideShader
+import me.owdding.chroma.gradient.TexturedGradient
+import me.owdding.chroma.gradient.util.GradientDirection
+import me.owdding.chroma.gradient.withTextShader
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements
@@ -31,7 +31,7 @@ object MeowddingChromaTest : ClientModInitializer {
                 Component.literal("sed diam nonumy eirmod tempor invidunt ut labore et dolore")
                     .withStyle(ChatFormatting.ITALIC) to PrideShader.BISEXUAL.withDirectionAndSpeed(DOWN, 4f),
                 Component.literal("magna aliquyam erat, sed diam voluptua.")
-                    .withStyle(ChatFormatting.BOLD) to PrideShader.ASEXUAL.withDirectionAndSpeed(GradientDirection.DOWN_RIGHT, 10f),
+                    .withStyle(ChatFormatting.BOLD) to PrideShader.ASEXUAL.withDirectionAndSpeed(DOWN_RIGHT, 10f),
                 Component.literal("At vero eos et accusam et justo duo dolores et ea rebum.")
                     .withStyle(ChatFormatting.STRIKETHROUGH) to PrideShader.TRANS.withDirectionAndSpeed(UP, 3f),
                 Component.literal("Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.")

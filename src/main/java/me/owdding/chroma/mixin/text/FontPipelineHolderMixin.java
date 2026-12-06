@@ -1,7 +1,7 @@
 package me.owdding.chroma.mixin.text;
 
-import me.owdding.chroma.TextShader;
 import me.owdding.chroma.accessor.FontPipelineHolder;
+import me.owdding.chroma.gradient.TextShader;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 

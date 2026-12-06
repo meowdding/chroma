@@ -4,10 +4,9 @@ import com.mojang.renderpearl.api.pipeline.ColorTargetState
 import com.mojang.renderpearl.api.pipeline.CompareOp
 import com.mojang.renderpearl.api.pipeline.DepthStencilState
 import com.mojang.renderpearl.api.pipeline.RenderPipeline
-import me.owdding.chroma.GradientShader
-import me.owdding.chroma.GradientShader.Companion.appendGradient
 import me.owdding.chroma.MeowddingChroma.id
-import me.owdding.chroma.utils.MemoizeUtil
+import me.owdding.chroma.gradient.util.GradientShader
+import me.owdding.chroma.gradient.util.GradientShader.Companion.appendGradient
 import net.minecraft.client.gui.Font
 import net.minecraft.client.renderer.RenderPipelines
 import java.util.Optional
@@ -54,14 +53,14 @@ internal object TextGradientPipelineUtils {
             val location = id("gradient_text/${displayMode?.name?.lowercase()}${if (shader.grayscale) "_grayscale" else ""}")
             val builder = RenderPipeline.builder(
                 when (displayMode) {
-                    NORMAL, Font.DisplayMode.POLYGON_OFFSET -> RenderPipelines.WORLD_TEXT_SNIPPET
-                    Font.DisplayMode.SEE_THROUGH -> RenderPipelines.TEXT_SNIPPET
+                    NORMAL, POLYGON_OFFSET -> RenderPipelines.WORLD_TEXT_SNIPPET
+                    SEE_THROUGH -> RenderPipelines.TEXT_SNIPPET
                     null -> RenderPipelines.GUI_TEXT_SNIPPET
                 },
             ).applyShaderParams(shader, displayMode)
 
 
-            if (displayMode == null || displayMode == Font.DisplayMode.SEE_THROUGH) { // see through and gui (displayMode = null) have no oit pass
+            if (displayMode == null || displayMode == SEE_THROUGH) { // see through and gui (displayMode = null) have no oit pass
                 return@memoize RenderPipelines.register(builder.withColorTargetState(ColorTargetState(TRANSLUCENT)).build()) to null
             }
 

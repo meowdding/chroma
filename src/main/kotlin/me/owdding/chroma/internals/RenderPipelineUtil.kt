@@ -1,7 +1,6 @@
-package me.owdding.chroma.utils
+package me.owdding.chroma.internals
 
 import com.mojang.renderpearl.api.pipeline.RenderPipeline
-import com.mojang.renderpearl.api.pipeline.UniformType
 import me.owdding.chroma.accessor.RenderPipelineBuilderAccessor
 import org.joml.Vector2f
 import org.joml.Vector3f
@@ -52,7 +51,7 @@ internal fun RenderPipeline.Builder.withShaderDefine(name: String, array: Array<
 
 internal fun RenderPipeline.Builder.withUniform(name: String): RenderPipeline.Builder = apply {
     //? if >= 26.2
-    this.withBindGroupLayout(BindGroupLayout.builder().withUniform(name, UniformType.UNIFORM_BUFFER).build())
+    this.withBindGroupLayout(BindGroupLayout.builder().withUniform(name, UNIFORM_BUFFER).build())
     //? else
     //this.withUniform(name, UniformType.UNIFORM_BUFFER)
 }

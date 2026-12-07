@@ -1,4 +1,10 @@
+@file:OptIn(ExperimentalAbiValidation::class)
+
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+import java.nio.file.StandardCopyOption
+import kotlin.io.path.copyTo
+import kotlin.io.path.deleteIfExists
 
 plugins {
     id("dev.kikugie.loom-back-compat")
@@ -153,4 +159,55 @@ tasks.named<Jar>("sourcesJar") {
 
 tasks.withType<Jar> {
     archiveBaseName = "meowdding-chroma"
+}
+
+
+// API/ABI checks
+
+kotlin {
+    abiValidation {
+        filters {
+            exclude {
+                byNames.addAll(
+                    "me.owdding.chroma.mixins.**"
+                )
+            }
+        }
+    }
+}
+
+tasks.named("checkKotlinAbi") { enabled = false }
+
+
+tasks.named("updateKotlinAbi") {
+    mustRunAfter("copyApiData")
+}
+
+tasks.register("copyApiData") {
+    group = "meowdding"
+    description = "Copy old files"
+
+    val name = project.name
+
+    doFirst {
+        val path = layout.projectDirectory.asFile.toPath()
+        val api = path.resolve("api/${name}.api")
+        api.copyTo(api.resolveSibling("${name}.api.old"), StandardCopyOption.REPLACE_EXISTING)
+    }
+}
+
+
+tasks.register("resetApiData") {
+    group = "meowdding"
+    description = "Rever api data to before update"
+
+    val name = project.name
+
+    doFirst {
+        val path = layout.projectDirectory.asFile.toPath()
+        val api = path.resolve("api/${name}.api")
+        val backupApi = api.resolveSibling("${name}.api.old")
+        backupApi.copyTo(api, StandardCopyOption.REPLACE_EXISTING)
+        backupApi.deleteIfExists()
+    }
 }

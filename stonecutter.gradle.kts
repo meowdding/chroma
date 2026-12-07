@@ -103,8 +103,50 @@ stonecutter parameters {
     }
 }
 
-//<editor-fold desc="Publishing setup">
 evaluationDependsOnChildren()
+
+//<editor-fold desc="Breaking Changes Checker">
+val versionProjects = stonecutter.versions.map { project(it.project) }
+tasks.register<Exec>("checkBreakingChangesInternal") {
+    group = "meowdding"
+    description = "Compares the changes"
+    versionProjects.forEach { project ->
+        dependsOn(project.tasks.named("updateKotlinAbi"), project.tasks.named("copyApiData"))
+        mustRunAfter(project.tasks.named("updateKotlinAbi"))
+    }
+
+    this.workingDir = rootProject.layout.projectDirectory.asFile
+    this.setCommandLine("kotlin", ".github/scripts/compare_dumps.main.kts", "local")
+
+    isIgnoreExitValue = true
+
+    doFirst {
+        standardOutputCapture.start()
+    }
+    doLast {
+        standardOutputCapture.stop()
+    }
+}
+val stoneProject = project
+
+versionProjects.forEach { project ->
+    project.tasks.named("resetApiData") {
+        mustRunAfter(stoneProject.tasks.named("checkBreakingChangesInternal"))
+    }
+}
+
+tasks.register("checkBreakingChanges") {
+    group = "meowdding"
+    description = "Checks for breaking changes"
+
+    versionProjects.forEach { project ->
+        dependsOn(project.tasks.named("updateKotlinAbi"), project.tasks.named("copyApiData"), project.tasks.named("resetApiData"))
+    }
+    dependsOn("checkBreakingChangesInternal")
+}
+//</editor-fold>
+
+//<editor-fold desc="Publishing setup">
 
 val componentFactory = project.serviceOf<SoftwareComponentFactory>()
 val sbapiComponent = componentFactory.adhoc("sbapi")

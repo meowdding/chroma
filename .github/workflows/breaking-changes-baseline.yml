@@ -1,0 +1,56 @@
+name: API Baseline Updater
+
+on:
+    push:
+        branches: [ "main" ]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: breaking-changes-baseline-${{ github.ref_name }}
+    cancel-in-progress: true
+
+jobs:
+    baseline-updater:
+        if: github.repository_owner == 'Meowdding' && github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        timeout-minutes: 45
+        steps:
+            # No credentials are kept, the build runs plugins and dependencies that could read them.
+            -   uses: actions/checkout@v5
+                with:
+                    persist-credentials: false
+
+            -   name: Setup JDK 25
+                uses: actions/setup-java@v5
+                with:
+                    distribution: 'temurin'
+                    java-version: '25'
+
+            -   name: Setup gradle
+                uses: gradle/actions/setup-gradle@v5
+
+            -   run: chmod +x gradlew
+
+            -   name: Build
+                run: ./gradlew build
+
+            -   name: Update Legacy ABI
+                run: ./gradlew updateLegacyAbi
+
+            -   name: Commit and push updated dumps
+                env:
+                    BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+                run: |
+                    git add -- 'versions/*/api/*.api'
+                    if git diff --cached --quiet; then
+                        echo "API dumps are up to date."
+                        exit 0
+                    fi
+
+                    git config user.email "meowtomation@users.noreply.github.com"
+                    git config user.name "meowtomation"
+                    git commit -m "update api dump"
+                    git push "https://x-access-token:${BOT_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${GITHUB_REF_NAME}"

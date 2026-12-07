@@ -1,0 +1,240 @@
+public final class me/owdding/chroma/MeowddingChroma : net/fabricmc/api/ModInitializer {
+	public static final field ID Ljava/lang/String;
+	public static final field INSTANCE Lme/owdding/chroma/MeowddingChroma;
+	public final fun getCONTAINER ()Lnet/fabricmc/loader/api/ModContainer;
+	public final fun getLOGGER ()Lorg/slf4j/Logger;
+	public final fun getVERSION ()Ljava/lang/String;
+	public final fun id (Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+	public fun onInitialize ()V
+}
+
+public abstract interface class me/owdding/chroma/accessor/FontPipelineHolder {
+	public static final field ACTIVE_PIPELINE Ljava/lang/ThreadLocal;
+	public static fun getHolder (Ljava/lang/Object;)Lme/owdding/chroma/accessor/FontPipelineHolder;
+	public abstract fun meowddingchroma$getPipeline ()Lme/owdding/chroma/gradient/TextShader;
+	public abstract fun meowddingchroma$setPipeline (Lme/owdding/chroma/gradient/TextShader;)V
+}
+
+public abstract interface class me/owdding/chroma/accessor/FontPipelineHolder$FontPipelineCreator : me/owdding/chroma/accessor/FontPipelineHolder {
+	public static fun getHolder (Ljava/lang/Object;)Lme/owdding/chroma/accessor/FontPipelineHolder$FontPipelineCreator;
+	public abstract fun meowddingchroma$createType (Lme/owdding/chroma/gradient/TextShader;Lnet/minecraft/client/gui/Font$DisplayMode;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+}
+
+public abstract interface class me/owdding/chroma/accessor/RenderPipelineBuilderAccessor {
+	public abstract fun meowddingchroma$define (Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public final class me/owdding/chroma/gradient/GradientFill {
+	public static final field INSTANCE Lme/owdding/chroma/gradient/GradientFill;
+	public final fun animatedGradient (Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIILjava/util/List;Lme/owdding/chroma/gradient/util/GradientDirection;FF)V
+	public final fun animatedGradient (Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIILme/owdding/chroma/gradient/util/GradientDirection;FFLme/owdding/chroma/gradient/util/GradientProvider;)V
+	public final fun animatedGradient (Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIILme/owdding/chroma/gradient/util/GradientShader;)V
+	public static synthetic fun animatedGradient$default (Lme/owdding/chroma/gradient/GradientFill;Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIILjava/util/List;Lme/owdding/chroma/gradient/util/GradientDirection;FFILjava/lang/Object;)V
+	public static synthetic fun animatedGradient$default (Lme/owdding/chroma/gradient/GradientFill;Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIILme/owdding/chroma/gradient/util/GradientDirection;FFLme/owdding/chroma/gradient/util/GradientProvider;ILjava/lang/Object;)V
+}
+
+public final class me/owdding/chroma/gradient/PrideShader : java/lang/Enum, me/owdding/chroma/gradient/TextShader, me/owdding/chroma/gradient/util/GradientProvider {
+	public static final field ASEXUAL Lme/owdding/chroma/gradient/PrideShader;
+	public static final field BISEXUAL Lme/owdding/chroma/gradient/PrideShader;
+	public static final field GAY Lme/owdding/chroma/gradient/PrideShader;
+	public static final field GENDERFLUID Lme/owdding/chroma/gradient/PrideShader;
+	public static final field LESBIAN Lme/owdding/chroma/gradient/PrideShader;
+	public static final field NON_BINARY Lme/owdding/chroma/gradient/PrideShader;
+	public static final field PANSEXUAL Lme/owdding/chroma/gradient/PrideShader;
+	public static final field RAINBOW Lme/owdding/chroma/gradient/PrideShader;
+	public static final field TRANS Lme/owdding/chroma/gradient/PrideShader;
+	public fun cacheType ()Ljava/lang/Object;
+	public fun getColors ()Ljava/util/List;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public fun getHasShadow ()Ljava/lang/Boolean;
+	public fun getId ()Lnet/minecraft/resources/Identifier;
+	public fun getPipeline ()Lkotlin/jvm/functions/Function2;
+	public fun getPipeline (Lnet/minecraft/client/gui/Font$DisplayMode;Z)Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+	public fun getPipelines (Lnet/minecraft/client/gui/Font$DisplayMode;Z)Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+	public fun getRenderType (Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+	public fun getRenderType (Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/gui/Font$DisplayMode;Z)Lnet/minecraft/client/renderer/rendertype/RenderType;
+	public fun getUseWhite ()Z
+	public static fun valueOf (Ljava/lang/String;)Lme/owdding/chroma/gradient/PrideShader;
+	public static fun values ()[Lme/owdding/chroma/gradient/PrideShader;
+	public final fun withDirectionAndSpeed (Lme/owdding/chroma/gradient/util/GradientDirection;F)Lme/owdding/chroma/gradient/util/GradientShader;
+	public static synthetic fun withDirectionAndSpeed$default (Lme/owdding/chroma/gradient/PrideShader;Lme/owdding/chroma/gradient/util/GradientDirection;FILjava/lang/Object;)Lme/owdding/chroma/gradient/util/GradientShader;
+}
+
+public abstract interface class me/owdding/chroma/gradient/TextShader {
+	public fun getHasShadow ()Ljava/lang/Boolean;
+	public abstract fun getId ()Lnet/minecraft/resources/Identifier;
+	public abstract fun getPipeline ()Lkotlin/jvm/functions/Function2;
+	public fun getPipeline (Lnet/minecraft/client/gui/Font$DisplayMode;Z)Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+	public fun getPipelines (Lnet/minecraft/client/gui/Font$DisplayMode;Z)Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+	public fun getRenderType (Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+	public fun getRenderType (Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/gui/Font$DisplayMode;Z)Lnet/minecraft/client/renderer/rendertype/RenderType;
+	public fun getUseWhite ()Z
+}
+
+public final class me/owdding/chroma/gradient/TextShader$DefaultImpls {
+	public static fun getHasShadow (Lme/owdding/chroma/gradient/TextShader;)Ljava/lang/Boolean;
+	public static fun getPipeline (Lme/owdding/chroma/gradient/TextShader;Lnet/minecraft/client/gui/Font$DisplayMode;Z)Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+	public static fun getPipelines (Lme/owdding/chroma/gradient/TextShader;Lnet/minecraft/client/gui/Font$DisplayMode;Z)Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+	public static fun getRenderType (Lme/owdding/chroma/gradient/TextShader;Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+	public static fun getRenderType (Lme/owdding/chroma/gradient/TextShader;Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/gui/Font$DisplayMode;Z)Lnet/minecraft/client/renderer/rendertype/RenderType;
+	public static fun getUseWhite (Lme/owdding/chroma/gradient/TextShader;)Z
+}
+
+public final class me/owdding/chroma/gradient/TextShaderKt {
+	public static final fun getTextShader (Lnet/minecraft/network/chat/MutableComponent;)Lme/owdding/chroma/gradient/TextShader;
+	public static final fun setTextShader (Lnet/minecraft/network/chat/MutableComponent;Lme/owdding/chroma/gradient/TextShader;)V
+	public static final fun textShader (Lnet/minecraft/network/chat/Style;)Lme/owdding/chroma/gradient/TextShader;
+	public static final fun withTextShader (Lnet/minecraft/network/chat/MutableComponent;Lme/owdding/chroma/gradient/TextShader;)Lnet/minecraft/network/chat/MutableComponent;
+	public static final fun withTextShader (Lnet/minecraft/network/chat/Style;Lme/owdding/chroma/gradient/TextShader;)Lnet/minecraft/network/chat/Style;
+}
+
+public final class me/owdding/chroma/gradient/TextShaders {
+	public static final field INSTANCE Lme/owdding/chroma/gradient/TextShaders;
+	public static final fun getActiveShader ()Lme/owdding/chroma/gradient/TextShader;
+	public final fun getCODEC ()Lcom/mojang/serialization/Codec;
+	public final fun pushPop (Lme/owdding/chroma/gradient/TextShader;Lkotlin/jvm/functions/Function0;)V
+	public static final fun setActiveShader (Lme/owdding/chroma/gradient/TextShader;)V
+	public final fun withTextShader (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lme/owdding/chroma/gradient/TextShader;Lkotlin/jvm/functions/Function0;)V
+}
+
+public final class me/owdding/chroma/gradient/TexturedGradient {
+	public static final field INSTANCE Lme/owdding/chroma/gradient/TexturedGradient;
+	public final fun guiTexturedGradient (Ljava/util/List;Lme/owdding/chroma/gradient/util/GradientDirection;FFZ)Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+	public final fun guiTexturedGradient (Lme/owdding/chroma/gradient/util/GradientDirection;FFZLme/owdding/chroma/gradient/util/GradientProvider;)Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+	public final fun guiTexturedGradient (Lme/owdding/chroma/gradient/util/GradientShader;)Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+	public static synthetic fun guiTexturedGradient$default (Lme/owdding/chroma/gradient/TexturedGradient;Ljava/util/List;Lme/owdding/chroma/gradient/util/GradientDirection;FFZILjava/lang/Object;)Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+	public static synthetic fun guiTexturedGradient$default (Lme/owdding/chroma/gradient/TexturedGradient;Lme/owdding/chroma/gradient/util/GradientDirection;FFZLme/owdding/chroma/gradient/util/GradientProvider;ILjava/lang/Object;)Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+}
+
+public final class me/owdding/chroma/gradient/util/GradientDirection : java/lang/Enum {
+	public static final field DOWN Lme/owdding/chroma/gradient/util/GradientDirection;
+	public static final field DOWN_LEFT Lme/owdding/chroma/gradient/util/GradientDirection;
+	public static final field DOWN_RIGHT Lme/owdding/chroma/gradient/util/GradientDirection;
+	public static final field LEFT Lme/owdding/chroma/gradient/util/GradientDirection;
+	public static final field RIGHT Lme/owdding/chroma/gradient/util/GradientDirection;
+	public static final field UP Lme/owdding/chroma/gradient/util/GradientDirection;
+	public static final field UP_LEFT Lme/owdding/chroma/gradient/util/GradientDirection;
+	public static final field UP_RIGHT Lme/owdding/chroma/gradient/util/GradientDirection;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getVec ()Lorg/joml/Vector2f;
+	public fun toString ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lme/owdding/chroma/gradient/util/GradientDirection;
+	public static fun values ()[Lme/owdding/chroma/gradient/util/GradientDirection;
+}
+
+public abstract interface class me/owdding/chroma/gradient/util/GradientProvider : me/owdding/chroma/internals/MemoizeExtractor {
+	public static final field Companion Lme/owdding/chroma/gradient/util/GradientProvider$Companion;
+	public fun cacheType ()Ljava/lang/Object;
+	public abstract fun getColors ()Ljava/util/List;
+}
+
+public final class me/owdding/chroma/gradient/util/GradientProvider$Companion {
+	public final fun getCODEC ()Lcom/mojang/serialization/Codec;
+}
+
+public final class me/owdding/chroma/gradient/util/GradientProvider$DefaultImpls {
+	public static fun cacheType (Lme/owdding/chroma/gradient/util/GradientProvider;)Ljava/lang/Object;
+}
+
+public final class me/owdding/chroma/gradient/util/GradientShader : me/owdding/chroma/gradient/TextShader {
+	public static final field Companion Lme/owdding/chroma/gradient/util/GradientShader$Companion;
+	public fun <init> (Ljava/util/List;Lme/owdding/chroma/gradient/util/GradientDirection;FFZ)V
+	public synthetic fun <init> (Ljava/util/List;Lme/owdding/chroma/gradient/util/GradientDirection;FFZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lme/owdding/chroma/gradient/util/GradientProvider;Lme/owdding/chroma/gradient/util/GradientDirection;FFZ)V
+	public synthetic fun <init> (Lme/owdding/chroma/gradient/util/GradientProvider;Lme/owdding/chroma/gradient/util/GradientDirection;FFZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> ([ILme/owdding/chroma/gradient/util/GradientDirection;FFZ)V
+	public synthetic fun <init> ([ILme/owdding/chroma/gradient/util/GradientDirection;FFZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lme/owdding/chroma/gradient/util/GradientProvider;
+	public final fun component2 ()Lme/owdding/chroma/gradient/util/GradientDirection;
+	public final fun component3 ()F
+	public final fun component4 ()F
+	public final fun component5 ()Z
+	public final fun copy (Lme/owdding/chroma/gradient/util/GradientProvider;Lme/owdding/chroma/gradient/util/GradientDirection;FFZ)Lme/owdding/chroma/gradient/util/GradientShader;
+	public static synthetic fun copy$default (Lme/owdding/chroma/gradient/util/GradientShader;Lme/owdding/chroma/gradient/util/GradientProvider;Lme/owdding/chroma/gradient/util/GradientDirection;FFZILjava/lang/Object;)Lme/owdding/chroma/gradient/util/GradientShader;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDirection ()Lme/owdding/chroma/gradient/util/GradientDirection;
+	public final fun getGrayscale ()Z
+	public fun getHasShadow ()Ljava/lang/Boolean;
+	public fun getId ()Lnet/minecraft/resources/Identifier;
+	public fun getPipeline ()Lkotlin/jvm/functions/Function2;
+	public fun getPipeline (Lnet/minecraft/client/gui/Font$DisplayMode;Z)Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+	public fun getPipelines (Lnet/minecraft/client/gui/Font$DisplayMode;Z)Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+	public final fun getProvider ()Lme/owdding/chroma/gradient/util/GradientProvider;
+	public fun getRenderType (Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+	public fun getRenderType (Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/gui/Font$DisplayMode;Z)Lnet/minecraft/client/renderer/rendertype/RenderType;
+	public final fun getSpeed ()F
+	public fun getUseWhite ()Z
+	public final fun getWidth ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/owdding/chroma/gradient/util/GradientShader$Companion {
+	public final fun getCODEC ()Lcom/mojang/serialization/Codec;
+}
+
+public abstract interface class me/owdding/chroma/helper/TextShaderHolder {
+	public fun meowddingchroma$getTextShader ()Lme/owdding/chroma/gradient/TextShader;
+	public fun meowddingchroma$withTextShader (Lme/owdding/chroma/gradient/TextShader;)Lnet/minecraft/network/chat/Style;
+}
+
+public abstract interface class me/owdding/chroma/helper/TextShaderRenderTypeHolder {
+	public abstract fun meowddingchroma$getRenderType (Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/client/gui/Font$DisplayMode;Ljava/lang/Boolean;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+}
+
+public abstract interface class me/owdding/chroma/internals/MemoizeExtractor {
+	public abstract fun cacheType ()Ljava/lang/Object;
+}
+
+public class me/owdding/chroma/mixin/RenderPipelineBuilderMixin : me/owdding/chroma/accessor/RenderPipelineBuilderAccessor {
+	public fun <init> ()V
+	public fun meowddingchroma$define (Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public class me/owdding/chroma/mixin/text/FontMixin {
+	public fun <init> ()V
+	public fun accept (ILnet/minecraft/network/chat/Style;ILcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Z
+	public fun getShadowColor (I)I
+	public fun getTextColor (I)I
+}
+
+public class me/owdding/chroma/mixin/text/FontPipelineHolderMixin : me/owdding/chroma/accessor/FontPipelineHolder {
+	public fun <init> ()V
+	public fun meowddingchroma$getPipeline ()Lme/owdding/chroma/gradient/TextShader;
+	public fun meowddingchroma$setPipeline (Lme/owdding/chroma/gradient/TextShader;)V
+}
+
+public abstract class me/owdding/chroma/mixin/text/GlyphRenderTypesMixin : me/owdding/chroma/accessor/FontPipelineHolder$FontPipelineCreator, me/owdding/chroma/helper/TextShaderRenderTypeHolder {
+	public fun <init> ()V
+	public fun meowddingchroma$createType (Lme/owdding/chroma/gradient/TextShader;Lnet/minecraft/client/gui/Font$DisplayMode;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+}
+
+public class me/owdding/chroma/mixin/text/GuiRenderStateMixin {
+	public fun <init> ()V
+}
+
+public class me/owdding/chroma/mixin/text/GuiTextRenderStateMixin {
+	public fun <init> ()V
+}
+
+public abstract class me/owdding/chroma/mixin/text/StyleMixin : me/owdding/chroma/helper/TextShaderHolder {
+	public fun <init> ()V
+	public fun copy (Lnet/minecraft/network/chat/TextColor;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Lnet/minecraft/network/chat/ClickEvent;Lnet/minecraft/network/chat/HoverEvent;Ljava/lang/String;Lnet/minecraft/network/chat/FontDescription;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Lnet/minecraft/network/chat/Style;
+	public fun equals (ZLjava/lang/Object;)Z
+	public fun init (Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+	public fun meowddingchroma$getTextShader ()Lme/owdding/chroma/gradient/TextShader;
+	public fun meowddingchroma$withTextShader (Lme/owdding/chroma/gradient/TextShader;)Lnet/minecraft/network/chat/Style;
+}
+
+public class me/owdding/chroma/mixin/text/TextRenderablesMixin {
+	public fun <init> ()V
+}
+
+public class me/owdding/chroma/mixin/uniform/GameRendererMixin {
+	public fun <init> ()V
+}
+
+public class me/owdding/chroma/mixin/uniform/RenderSystemMixin {
+	public fun <init> ()V
+}
+

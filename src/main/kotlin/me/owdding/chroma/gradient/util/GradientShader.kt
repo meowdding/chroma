@@ -1,6 +1,6 @@
 package me.owdding.chroma.gradient.util
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.serialization.Codec
 import me.owdding.chroma.MeowddingChroma.id
 import me.owdding.chroma.generated.MeowddingChromaCodecs

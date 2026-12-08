@@ -1,6 +1,6 @@
 package me.owdding.chroma.gradient
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import me.owdding.chroma.internals.MemoizeUtil
 import net.minecraft.client.gui.Font
 import net.minecraft.client.renderer.rendertype.RenderSetup
@@ -9,19 +9,23 @@ import net.minecraft.network.chat.MutableComponent
 import net.minecraft.network.chat.Style
 import net.minecraft.resources.Identifier
 
-//? if >= 26.3
-import net.minecraft.client.renderer.oit.OitPipelineSet
+//? if 26.3
+//import net.minecraft.client.renderer.oit.OitPipelineSet
 
 private val TEXT_RENDER_TYPE_CACHE: (PipelineResult, Identifier, Font.DisplayMode, Boolean) -> RenderType =
     MemoizeUtil.memoize<PipelineResult, Identifier, Font.DisplayMode, Boolean, RenderType> { pipeline, texture, _, _ ->
         RenderType.create(
             "meowddingchroma/font_shader",
-            //~ if >= 26.3 'pipeline' -> 'pipeline.first'
-            RenderSetup.builder(pipeline.first)
-                //? if >= 26.3 {
-                .apply {
+            //? if >= 26.4
+            RenderSetup.builder { stage -> if (stage == null) pipeline.first else pipeline.second }
+            //? elif 26.3
+            //RenderSetup.builder(pipeline.first)
+            //? else
+            //RenderSetup.builder(pipeline)
+                //? if 26.3 {
+                /*.apply {
                     setOitPipelines(pipeline.second ?: return@apply)
-                }
+                }*/
                 //? }
                 //? if <= 26.1
                 //.bufferSize(786432)
@@ -54,10 +58,12 @@ public var MutableComponent.textShader: TextShader?
         this.withStyle(style.withTextShader(value))
     }
 
-//? if >= 26.3
-public typealias PipelineResult = Pair<RenderPipeline, OitPipelineSet?>
+//? if >= 26.4
+public typealias PipelineResult = Pair<RenderPipeline, Any>
+//? elif 26.3
+//public typealias PipelineResult = Pair<RenderPipeline, OitPipelineSet?>
 //? else
-//public  typealias PipelineResult = RenderPipeline
+//public typealias PipelineResult = RenderPipeline
 
 public interface TextShader {
 

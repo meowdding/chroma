@@ -1,11 +1,11 @@
 package me.owdding.chroma.mixin;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import java.util.Optional;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import me.owdding.chroma.accessor.RenderPipelineBuilderAccessor;
 import net.minecraft.client.renderer.ShaderDefines;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import java.util.Optional;
 
 @Mixin(RenderPipeline.Builder.class)
 public class RenderPipelineBuilderMixin implements RenderPipelineBuilderAccessor {

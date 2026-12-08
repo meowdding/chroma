@@ -10,12 +10,12 @@ pluginManagement {
 }
 
 plugins {
-    id("dev.kikugie.stonecutter") version "0.10-beta.4"
+    id("dev.kikugie.stonecutter") version "0.10"
     id("dev.kikugie.loom-back-compat") version "0.4.3"
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-val versions = listOf("26.3", "26.2", "26.1"/*, "1.21.11"*/)
+val versions = listOf("26.4", "26.3", "26.2", "26.1"/*, "1.21.11"*/)
 
 stonecutter {
     create(rootProject) {

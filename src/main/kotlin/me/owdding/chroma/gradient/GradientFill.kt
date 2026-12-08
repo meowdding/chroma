@@ -1,8 +1,8 @@
 package me.owdding.chroma.gradient
 
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.VertexConsumer
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import me.owdding.chroma.MeowddingChroma.id
 import me.owdding.chroma.gradient.util.GradientDirection
 import me.owdding.chroma.gradient.util.GradientProvider
@@ -13,9 +13,12 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.navigation.ScreenPosition
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.pipeline.RenderPipelines
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState
 import org.joml.Matrix3x2f
+
+//? if >= 26.4
+import net.minecraft.client.gui.GuiPipeline
 
 public object GradientFill {
 
@@ -53,7 +56,8 @@ public object GradientFill {
                     vertexConsumer.addVertexWith2DPose(pose, x.toFloat() + width, y.toFloat()).setColor(-1)
                 }
 
-                override fun pipeline(): RenderPipeline = pipeline
+                //~ if >= 26.4 'RenderPipeline' -> 'GuiPipeline'
+                override fun pipeline(): GuiPipeline = pipeline
                 override fun textureSetup(): TextureSetup = TextureSetup.noTexture()
                 override fun scissorArea(): ScreenRectangle? = scissor
                 override fun bounds(): ScreenRectangle = bounds

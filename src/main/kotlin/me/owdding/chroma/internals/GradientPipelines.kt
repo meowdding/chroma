@@ -1,18 +1,21 @@
 package me.owdding.chroma.internals
 
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.renderpearl.api.pipeline.ColorTargetState
 import com.mojang.renderpearl.api.pipeline.CompareOp
 import com.mojang.renderpearl.api.pipeline.DepthStencilState
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import me.owdding.chroma.MeowddingChroma.id
+import me.owdding.chroma.gradient.PipelineResult
 import me.owdding.chroma.gradient.util.GradientShader
 import me.owdding.chroma.gradient.util.GradientShader.Companion.appendGradient
 import net.minecraft.client.gui.Font
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
+import net.minecraft.client.renderer.pipeline.RenderPipelines
+import net.minecraft.client.renderer.pipeline.variant.TextRenderPipelineVariant
 import java.util.Optional
 
-//? if >= 26.3
-import net.minecraft.client.renderer.oit.OitPipelineSet
+//? if 26.3
+//import net.minecraft.client.renderer.oit.OitPipelineSet
 //? if 26.2
 //import com.mojang.renderpearl.api.pipeline.BindGroupLayout
 
@@ -47,8 +50,31 @@ private fun RenderPipeline.Builder.applyShaderParams(shader: GradientShader, dis
 
 internal object TextGradientPipelineUtils {
 
-    //? if >= 26.3 {
-    internal val pipelineCreator0: (GradientShader, Font.DisplayMode?) -> Pair<RenderPipeline, OitPipelineSet?> =
+    //? if >= 26.4 {
+    // TODO: memoizing isnt needed anymore I think
+    internal val pipelineCreator0: (GradientShader, Font.DisplayMode?) -> PipelineResult = MemoizeUtil.memoize { shader, displayMode ->
+        val location = id("gradient_text/${displayMode?.name?.lowercase()}${if (shader.grayscale) "_grayscale" else ""}")
+        val builder = RenderPipeline.builder(
+            when (displayMode) {
+                NORMAL, Font.DisplayMode.POLYGON_OFFSET -> RenderPipelines.text(TextRenderPipelineVariant.WORLD, null)
+                Font.DisplayMode.SEE_THROUGH -> RenderPipelines.TextParameters(TextRenderPipelineVariant.WORLD_SEE_THROUGH, null)
+                null -> GuiPipeline.TEXT
+            },
+        ).applyShaderParams(shader, displayMode)
+
+
+        if (displayMode == null || displayMode == Font.DisplayMode.SEE_THROUGH) { // see through and gui (displayMode = null) have no oit pass
+            return@memoize RenderPipelines.register(builder.withColorTargetState(ColorTargetState(TRANSLUCENT)).build()) to null
+        }
+
+        val snippet = builder.buildSnippet()
+
+        RenderPipelines.register(
+            RenderPipeline.builder(snippet).withColorTargetState(ColorTargetState(TRANSLUCENT)).withLocation(location).build(),
+        ) to RenderPipelines.register(OitPipelineSet.builder("meowdding/gradient_text_shader", builder).build())
+    }
+    //?} elif 26.3 {
+    /*internal val pipelineCreator0: (GradientShader, Font.DisplayMode?) -> PipelineResult =
         MemoizeUtil.memoize { shader, displayMode ->
             val location = id("gradient_text/${displayMode?.name?.lowercase()}${if (shader.grayscale) "_grayscale" else ""}")
             val builder = RenderPipeline.builder(
@@ -70,8 +96,8 @@ internal object TextGradientPipelineUtils {
                 RenderPipeline.builder(snippet).withColorTargetState(ColorTargetState(TRANSLUCENT)).withLocation(location).build(),
             ) to RenderPipelines.register(OitPipelineSet.builder("meowdding/gradient_text_shader", builder).build())
         }
-    //? } elif 26.2 {
-    /*internal val pipelineCreator0: (GradientShader, Font.DisplayMode?) -> RenderPipeline = MemoizeUtil.memoize { shader, displayMode ->
+    *///?} elif 26.2 {
+    /*internal val pipelineCreator0: (GradientShader, Font.DisplayMode?) -> PipelineResult = MemoizeUtil.memoize { shader, displayMode ->
         RenderPipelines.register(
             RenderPipeline.builder(
                 *buildList {
@@ -88,7 +114,7 @@ internal object TextGradientPipelineUtils {
         )
     }
     *///? } elif 26.1 {
-    /*internal val pipelineCreator0: (GradientShader, Font.DisplayMode?) -> RenderPipeline = MemoizeUtil.memoize { shader, displayMode ->
+    /*internal val pipelineCreator0: (GradientShader, Font.DisplayMode?) -> PipelineResult = MemoizeUtil.memoize { shader, displayMode ->
         RenderPipelines.register(
             RenderPipeline.builder(RenderPipelines.TEXT_SNIPPET, RenderPipelines.FOG_SNIPPET)
                 .withSampler("Sampler0")

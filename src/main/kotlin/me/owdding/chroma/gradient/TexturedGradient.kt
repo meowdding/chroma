@@ -1,6 +1,8 @@
 package me.owdding.chroma.gradient
 
 import com.mojang.blaze3d.pipeline.RenderPipeline
+import com.mojang.blaze3d.vertex.DefaultVertexFormat
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
 import me.owdding.chroma.MeowddingChroma.id
 import me.owdding.chroma.gradient.util.GradientDirection
 import me.owdding.chroma.gradient.util.GradientProvider
@@ -11,6 +13,8 @@ import net.minecraft.client.renderer.pipeline.RenderPipelines
 
 //? if >= 26.4
 import net.minecraft.client.gui.GuiPipeline
+import net.minecraft.client.renderer.BindGroupLayouts
+import net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant
 
 public object TexturedGradient {
 
@@ -36,15 +40,22 @@ public object TexturedGradient {
     public fun guiTexturedGradient(gradient: GradientShader): GuiPipeline = GUI_TEXTURED_GRADIENT(gradient)
 
     private val GUI_TEXTURED_GRADIENT = MemoizeUtil.memoize { shader: GradientShader ->
-        RenderPipelines.register(
-            RenderPipeline.builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
+        GuiPipeline.of {
+            RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+                .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+                .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+                .withColorTargetState(GuiRenderPipelineVariant.TEXTURED.colorTargetState)
+                .withPrimitiveTopology(PrimitiveTopology.QUADS)
                 .withLocation(id("gui_textured_gradient"))
+                .withVertexShader("core/position_tex_color")
                 .withFragmentShader(id("gui/tex_gradient"))
+                .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+                .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
                 .appendGradient(shader)
                 .apply {
                     if (shader.grayscale) withShaderDefine("GRAYSCALE")
                 }
-                .build(),
-        )
+                .build()
+        }
     }
 }

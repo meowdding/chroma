@@ -12,6 +12,11 @@ public object TextShaders {
         @JvmStatic get
         @JvmStatic @ApiStatus.Internal set
 
+    @JvmStatic
+    internal fun pushShader(shader: TextShader?) = activeShader.apply {
+        activeShader = shader
+    }
+
     public fun GuiGraphicsExtractor.withTextShader(shader: TextShader?, action: () -> Unit): Unit = pushPop(shader, action)
 
     public fun pushPop(shader: TextShader?, action: () -> Unit) {

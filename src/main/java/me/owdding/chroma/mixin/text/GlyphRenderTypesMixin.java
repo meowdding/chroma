@@ -1,6 +1,8 @@
 package me.owdding.chroma.mixin.text;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.Local;
 import me.owdding.chroma.accessor.FontPipelineHolder;
 import me.owdding.chroma.gradient.TextShader;
@@ -8,6 +10,7 @@ import me.owdding.chroma.gradient.TextShaderKt;
 import me.owdding.chroma.gradient.TextShaders;
 import me.owdding.chroma.helper.TextShaderRenderTypeHolder;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.font.GlyphRenderTypes;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
@@ -43,6 +46,14 @@ public abstract class GlyphRenderTypesMixin implements TextShaderRenderTypeHolde
         if (shader != null) {
             cir.setReturnValue(meowddingchroma$createType(shader, mode));
         }
+    }
+    @WrapMethod(method = "guiPipeline")
+    private GuiPipeline select(Operation<GuiPipeline> original) {
+        var shader = TextShaders.getActiveShader();
+        if (shader != null) {
+            return TextShaderKt.createTextRenderType(shader, meowddingchroma$grayscale);
+        }
+        return original.call();
     }
 
     @Override

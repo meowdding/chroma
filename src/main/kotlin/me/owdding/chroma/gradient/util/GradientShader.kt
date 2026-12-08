@@ -11,6 +11,7 @@ import me.owdding.chroma.internals.withShaderDefine
 import me.owdding.chroma.internals.withUniform
 import me.owdding.ktcodecs.GenerateCodec
 import net.minecraft.client.gui.Font
+import net.minecraft.client.renderer.pipeline.RenderPipelines
 import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
 import org.joml.Vector4f
@@ -72,7 +73,7 @@ public data class GradientShader(
     }
 
     override val id: Identifier = id("gradient")
-    override val pipeline: (Font.DisplayMode?, Boolean) -> PipelineResult = { mode, _ -> TextGradientPipelineUtils.pipelineCreator0(this, mode) }
+    override val pipeline: (RenderPipelines.TextParameters) -> PipelineResult = { parameters -> TextGradientPipelineUtils.pipelineCreator0(this, parameters) }
 
     override val useWhite: Boolean get() = true
     override val hasShadow: Boolean get() = true

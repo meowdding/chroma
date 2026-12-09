@@ -20,7 +20,7 @@ import net.minecraft.client.gui.GuiPipeline;
     "net.minecraft.client.gui.font.glyphs.BakedSheetGlyph$GlyphInstance",
     "net.minecraft.client.gui.font.glyphs.BakedSheetGlyph$EffectInstance",
 })
-public abstract class TextRenderablesMixin {
+public class TextRenderablesMixin {
 
     @WrapMethod(method = "guiPipeline")
         //~ if >=26.4 'RenderPipeline' -> 'GuiPipeline'

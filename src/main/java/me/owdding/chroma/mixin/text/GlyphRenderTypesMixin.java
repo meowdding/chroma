@@ -10,7 +10,6 @@ import me.owdding.chroma.gradient.TextShaderKt;
 import me.owdding.chroma.gradient.TextShaders;
 import me.owdding.chroma.helper.TextShaderRenderTypeHolder;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.font.GlyphRenderTypes;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
@@ -19,6 +18,9 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+//? if >= 26.4
+import net.minecraft.client.gui.GuiPipeline;
 
 @Mixin(GlyphRenderTypes.class)
 public abstract class GlyphRenderTypesMixin implements TextShaderRenderTypeHolder, FontPipelineHolder.FontPipelineCreator {
@@ -47,6 +49,8 @@ public abstract class GlyphRenderTypesMixin implements TextShaderRenderTypeHolde
             cir.setReturnValue(meowddingchroma$createType(shader, mode));
         }
     }
+
+    //? if >= 26.4 {
     @WrapMethod(method = "guiPipeline")
     private GuiPipeline select(Operation<GuiPipeline> original) {
         var shader = TextShaders.getActiveShader();
@@ -54,7 +58,7 @@ public abstract class GlyphRenderTypesMixin implements TextShaderRenderTypeHolde
             return TextShaderKt.createTextRenderType(shader, meowddingchroma$grayscale);
         }
         return original.call();
-    }
+    }//?}
 
     @Override
     public RenderType meowddingchroma$createType(TextShader shader, Font.DisplayMode displayMode) {

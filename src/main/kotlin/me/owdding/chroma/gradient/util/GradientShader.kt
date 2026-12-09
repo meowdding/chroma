@@ -10,7 +10,6 @@ import me.owdding.chroma.internals.TextGradientPipelineUtils
 import me.owdding.chroma.internals.withShaderDefine
 import me.owdding.chroma.internals.withUniform
 import me.owdding.ktcodecs.GenerateCodec
-import net.minecraft.client.gui.Font
 import net.minecraft.client.renderer.pipeline.RenderPipelines
 import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
@@ -73,6 +72,7 @@ public data class GradientShader(
     }
 
     override val id: Identifier = id("gradient")
+    //~ if >= 26.4 '(Font.DisplayMode?, Boolean)' -> '(RenderPipelines.TextParameters)', 'mode, _ ->' -> 'parameters', 'mode)' -> 'parameters)'
     override val pipeline: (RenderPipelines.TextParameters) -> PipelineResult = { parameters -> TextGradientPipelineUtils.pipelineCreator0(this, parameters) }
 
     override val useWhite: Boolean get() = true

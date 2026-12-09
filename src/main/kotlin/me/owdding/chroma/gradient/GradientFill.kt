@@ -1,7 +1,6 @@
 package me.owdding.chroma.gradient
 
 import com.mojang.blaze3d.pipeline.RenderPipeline
-import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.blaze3d.vertex.VertexConsumer
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
@@ -15,14 +14,15 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.navigation.ScreenPosition
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
+import net.minecraft.client.renderer.BindGroupLayouts
 import net.minecraft.client.renderer.pipeline.RenderPipelines
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState
 import org.joml.Matrix3x2f
+import com.mojang.blaze3d.systems.RenderSystem
 
-//? if >= 26.4
+//? if >= 26.4 {
 import net.minecraft.client.gui.GuiPipeline
-import net.minecraft.client.renderer.BindGroupLayouts
-import net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant
+import net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant//?}
 
 public object GradientFill {
 
@@ -48,8 +48,9 @@ public object GradientFill {
         val pipeline = GUI_GRADIENT(gradient)
         val bounds = ScreenRectangle(ScreenPosition(x, y), width, height).transformAxisAligned(pose)
 
-        //? if >= 26.3
-        //RenderSystem.getCompiledPipelineNullable(pipeline.pipeline(), null) ?: return // we skip, the compiling shouldn't take long
+        // TODO: confirm this
+        //? if 26.3
+        //RenderSystem.getCompiledPipelineNullable(pipeline) ?: return // we skip, the compiling shouldn't take long
 
         this.guiRenderState.addGuiElement(
             object : GuiElementRenderState {
@@ -70,21 +71,26 @@ public object GradientFill {
     }
 
     private val GUI_GRADIENT = MemoizeUtil.memoize { shader: GradientShader ->
+        //? if >= 26.4
         GuiPipeline.of {
+            //? if >= 26.4 {
             RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
                 .withBindGroupLayout(BindGroupLayouts.PROJECTION)
                 .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
                 .withColorTargetState(GuiRenderPipelineVariant.TEXTURED.colorTargetState)
                 .withPrimitiveTopology(PrimitiveTopology.QUADS)
-                .withLocation(id("gui_textured_gradient"))
-                .withFragmentShader(id("gui/gradient"))
                 .withVertexShader("core/gui")
                 .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+            //?} else
+            //RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)
+                .withLocation(id("gui_textured_gradient"))
+                .withFragmentShader(id("gui/gradient"))
                 .appendGradient(shader)
                 .apply {
                     if (shader.grayscale) withShaderDefine("GRAYSCALE")
                 }
                 .build()
+        //? if >= 26.4
         }
     }
 }

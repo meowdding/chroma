@@ -1,3 +1,4 @@
+import com.github.javaparser.printer.concretesyntaxmodel.CsmElement.string
 import dev.kikugie.stonecutter.build.config.ReplacementContainer
 import org.gradle.api.publish.internal.component.DefaultAdhocSoftwareComponent
 import org.gradle.kotlin.dsl.support.serviceOf
@@ -67,6 +68,7 @@ stonecutter parameters {
 
         string(current.version == "26.3") {
             move("$blaze3d.pipeline.RenderPipeline", "$renderpearl.pipeline.RenderPipeline")
+            move("$blaze3d.vertex.VertexFormat", "$renderpearl.vertex.VertexFormat")
         }
 
         string(current.parsed >= "26.3") {
@@ -84,7 +86,6 @@ stonecutter parameters {
                     "textures.FilterMode",
                     "textures.GpuTexture",
                     "textures.GpuTextureView",
-                    "vertex.VertexFormat",
                 )
                 move(
                     "systems.RenderPass" to "commands.RenderPass",

@@ -3,17 +3,18 @@ package me.owdding.chroma.mixin.text;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
 import me.owdding.chroma.accessor.FontPipelineHolder;
-import me.owdding.chroma.gradient.TextShader;
-import me.owdding.chroma.gradient.TextShaders;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.font.GlyphRenderTypes;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+
+//? if >= 26.4
+import me.owdding.chroma.gradient.TextShaders;
+//~ if >= 26.4 'RenderPipeline' -> 'GuiPipeline'
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 
 @Mixin(targets = {
     "net.minecraft.client.gui.font.glyphs.BakedSheetGlyph$GlyphInstance",
@@ -22,13 +23,23 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class TextRenderablesMixin {
 
     @WrapMethod(method = "guiPipeline")
+        //~ if >=26.4 'RenderPipeline' -> 'GuiPipeline'
     private GuiPipeline meowddingchroma$usePipeline(Operation<GuiPipeline> original) {
         var holder = FontPipelineHolder.getHolder(this);
+        //? if >=26.4 {
         var pipeline = holder != null ? holder.meowddingchroma$getPipeline() : TextShaders.getActiveShader();
         var shader = TextShaders.pushShader$me_owdding_Meowdding_Chroma(pipeline);
         var result = original.call();
         TextShaders.setActiveShader(shader);
         return result;
+        //?} else {
+        /*var pipeline = holder != null ? holder.meowddingchroma$getPipeline() : null;
+        if (pipeline == null) {
+            return original.call();
+        }
+        //~ if >=26.3 ');' -> ').getFirst();'
+        return pipeline.getPipelines(null, false).getFirst();
+        *///?}
     }
 
     @SuppressWarnings("ConstantValue")

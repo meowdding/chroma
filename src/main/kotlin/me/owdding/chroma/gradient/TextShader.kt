@@ -8,10 +8,10 @@ import net.minecraft.client.renderer.rendertype.RenderType
 import net.minecraft.network.chat.MutableComponent
 import net.minecraft.network.chat.Style
 import net.minecraft.resources.Identifier
+import net.minecraft.client.renderer.rendertype.RenderSetup
 
 //? if >= 26.4 {
 import net.minecraft.client.gui.GuiPipeline
-import net.minecraft.client.renderer.rendertype.RenderSetup
 import net.minecraft.client.renderer.pipeline.variant.TextRenderPipelineVariant
 //?}
 //? if 26.3
@@ -126,7 +126,8 @@ public interface TextShader {
     public val hasShadow: Boolean? get() = null
 
     //? if < 26.3
-    //public fun getPipeline(mode: Font.DisplayMode?, grayScale: Boolean): RenderPipeline = getPipelines(mode, grayScale)
+    //public fun getPipeline(mode: Font.DisplayMode?, grayScale: Boolean): RenderPipeline = pipeline(mode, grayScale)
+    //public fun getPipelines(mode: Font.DisplayMode?, grayScale: Boolean): PipelineResult = pipeline(mode, grayScale)
     //? elif < 26.4
     //public fun getPipelines(mode: Font.DisplayMode?, grayScale: Boolean): PipelineResult = pipeline(mode, grayScale)
     //? else

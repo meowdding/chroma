@@ -5,16 +5,16 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import me.owdding.chroma.accessor.FontPipelineHolder;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.font.GlyphRenderTypes;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-//? if >= 26.4
+//? if >= 26.4 {
 import me.owdding.chroma.gradient.TextShaders;
-//~ if >= 26.4 'RenderPipeline' -> 'GuiPipeline'
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import net.minecraft.client.gui.GuiPipeline;
+//? } else
+//import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 
 @Mixin(targets = {
     "net.minecraft.client.gui.font.glyphs.BakedSheetGlyph$GlyphInstance",

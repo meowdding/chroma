@@ -15,6 +15,9 @@ import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
 import org.joml.Vector4f
 
+//? if < 26.4
+import net.minecraft.client.gui.Font
+
 /**
  * Storage for a basic Gradient
  *
@@ -72,7 +75,7 @@ public data class GradientShader(
     }
 
     override val id: Identifier = id("gradient")
-    //~ if >= 26.4 '(Font.DisplayMode?, Boolean)' -> '(RenderPipelines.TextParameters)', 'mode, _ ->' -> 'parameters', 'mode)' -> 'parameters)'
+    //~ if >= 26.4 '(Font.DisplayMode?, Boolean) ->' -> '(RenderPipelines.TextParameters) ->', 'mode, _ ->' -> 'parameters ->', 'mode)' -> 'parameters)'
     override val pipeline: (RenderPipelines.TextParameters) -> PipelineResult = { parameters -> TextGradientPipelineUtils.pipelineCreator0(this, parameters) }
 
     override val useWhite: Boolean get() = true

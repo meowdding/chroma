@@ -3,7 +3,6 @@ package me.owdding.chroma.gradient
 import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.blaze3d.vertex.VertexConsumer
-import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
 import me.owdding.chroma.MeowddingChroma.id
 import me.owdding.chroma.gradient.util.GradientDirection
 import me.owdding.chroma.gradient.util.GradientProvider
@@ -14,15 +13,17 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.navigation.ScreenPosition
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
-import net.minecraft.client.renderer.BindGroupLayouts
 import net.minecraft.client.renderer.pipeline.RenderPipelines
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState
 import org.joml.Matrix3x2f
 import com.mojang.blaze3d.systems.RenderSystem
 
 //? if >= 26.4 {
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
 import net.minecraft.client.gui.GuiPipeline
-import net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant//?}
+import net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant
+import net.minecraft.client.renderer.BindGroupLayouts
+//?}
 
 public object GradientFill {
 

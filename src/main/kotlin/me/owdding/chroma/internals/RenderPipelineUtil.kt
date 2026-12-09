@@ -57,6 +57,8 @@ internal fun RenderPipeline.Builder.withUniform(name: String): RenderPipeline.Bu
     //this.withUniform(name, UNIFORM_BUFFER)
 }
 
+//? if >= 26.4 {
 internal fun RenderPipeline.Builder.withCustomLocation(id: Identifier) = apply {
     (this as RenderPipelineBuilderAccessor).`meowddingchroma$withLocation`(id)
 }
+//? }

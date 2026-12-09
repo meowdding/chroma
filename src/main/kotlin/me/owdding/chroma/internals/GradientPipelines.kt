@@ -6,30 +6,35 @@ import com.mojang.renderpearl.api.pipeline.BlendFunction
 import com.mojang.renderpearl.api.pipeline.ColorTargetState
 import com.mojang.renderpearl.api.pipeline.CompareOp
 import com.mojang.renderpearl.api.pipeline.DepthStencilState
-import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
 import me.owdding.chroma.MeowddingChroma.id
 import me.owdding.chroma.gradient.PipelineResult
 import me.owdding.chroma.gradient.util.GradientShader
 import me.owdding.chroma.gradient.util.GradientShader.Companion.appendGradient
-import net.minecraft.client.gui.Font
-import net.minecraft.client.gui.GuiPipeline
-import net.minecraft.client.renderer.BindGroupLayouts
-import net.minecraft.client.renderer.oit.OitStage
 import net.minecraft.client.renderer.pipeline.RenderPipelines
-import net.minecraft.client.renderer.pipeline.variant.TextRenderPipelineVariant
-import net.minecraft.client.renderer.rendertype.RenderTypes
-import java.util.Locale
 import java.util.Optional
 
+//? if >= 26.4 {
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
+import net.minecraft.client.renderer.BindGroupLayouts
+//? }
+
+//? if < 26.4
+//import net.minecraft.client.gui.Font
 //? if 26.3
 //import net.minecraft.client.renderer.oit.OitPipelineSet
 //? if 26.2
 //import com.mojang.renderpearl.api.pipeline.BindGroupLayout
 
-private fun RenderPipeline.Builder.applyShaderParams(shader: GradientShader, displayMode: RenderPipelines.TextParameters): RenderPipeline.Builder {
-    return this.withCustomLocation(id("gradient_text/${displayMode.variant.name}${if (shader.grayscale) "_grayscale" else ""}"))
+//~ if >= 26.4 ': Font.DisplayMode?' -> ': RenderPipelines.TextParameters'
+private fun RenderPipeline.Builder.applyShaderParams(shader: GradientShader, parameters: RenderPipelines.TextParameters): RenderPipeline.Builder {
+    //~ if >= 26.4 '?.name?.lowercase()' -> '.variant.name', 'withLocation' -> 'withCustomLocation'
+    return this.withCustomLocation(id("gradient_text/${parameters.variant.name}${if (shader.grayscale) "_grayscale" else ""}"))
         .withVertexShader(id("text/gradient"))
         .withFragmentShader(id("text/gradient"))
+        .apply {
+            //? < 26.4
+            //if (shader.grayscale) withShaderDefine("IS_GRAYSCALE")
+        }
         .appendGradient(shader)
 }
 

@@ -1,8 +1,8 @@
 [versions]
-minecraft = "26.4-rc-1"
+minecraft = "26.4"
 minecraft-range = "26.4.x"
 
-fabric-api = "0.168.1+26.4"
+fabric-api = "0.169.3+26.4"
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }

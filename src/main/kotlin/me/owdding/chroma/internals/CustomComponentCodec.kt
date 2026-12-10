@@ -53,7 +53,7 @@ internal object CustomComponentCodec {
         }
     }
 
-    public val CUSTOM_COMPONENT_CODEC: Codec<Component> = Codec.recursive("SkyOceanComponentCodec") { self ->
+    public val CUSTOM_COMPONENT_CODEC: Codec<Component> = Codec.recursive("MeowddingComponentCodec") { self ->
         val componentMatcher = createContentCodec()
 
         val codec: Codec<Component> = RecordCodecBuilder.create {

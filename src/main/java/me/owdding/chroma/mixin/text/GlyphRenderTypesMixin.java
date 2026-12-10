@@ -55,7 +55,7 @@ public abstract class GlyphRenderTypesMixin implements TextShaderRenderTypeHolde
     private GuiPipeline select(Operation<GuiPipeline> original) {
         var shader = TextShaders.getActiveShader();
         if (shader != null) {
-            return TextShaderKt.createTextRenderType(shader, meowddingchroma$grayscale);
+            return TextShaderKt.createTextGuiPipeline(shader, meowddingchroma$grayscale);
         }
         return original.call();
     }//?}

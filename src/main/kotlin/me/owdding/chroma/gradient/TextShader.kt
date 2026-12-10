@@ -108,12 +108,10 @@ public var MutableComponent.textShader: TextShader?
         this.withStyle(style.withTextShader(value))
     }
 
-//? if >= 26.4
-public typealias PipelineResult = RenderPipeline
-//? elif 26.3
+//? if 26.3
 //public typealias PipelineResult = Pair<RenderPipeline, OitPipelineSet?>
 //? else
-//public typealias PipelineResult = RenderPipeline
+public typealias PipelineResult = RenderPipeline
 
 public interface TextShader {
 
@@ -127,11 +125,11 @@ public interface TextShader {
 
     //? if < 26.3
     //public fun getPipeline(mode: Font.DisplayMode?, grayScale: Boolean): RenderPipeline = pipeline(mode, grayScale)
-    //public fun getPipelines(mode: Font.DisplayMode?, grayScale: Boolean): PipelineResult = pipeline(mode, grayScale)
-    //? elif < 26.4
-    //public fun getPipelines(mode: Font.DisplayMode?, grayScale: Boolean): PipelineResult = pipeline(mode, grayScale)
-    //? else
+
+    //? if >= 26.4
     public fun getPipelines(params: RenderPipelines.TextParameters): PipelineResult = pipeline(params)
+    //? else
+    //public fun getPipelines(mode: Font.DisplayMode?, grayScale: Boolean): PipelineResult = pipeline(mode, grayScale)
 
     //? if >= 26.4
     public fun getGuiPipeline(): GuiPipeline = createTextGuiPipeline(this, false)

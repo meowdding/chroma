@@ -16,5 +16,7 @@ public object MeowddingChroma : ModInitializer {
 
     public fun id(string: String): Identifier = Identifier.fromNamespaceAndPath(ID, string)
 
-    override fun onInitialize() {}
+    override fun onInitialize() {
+        ChromaCodecs.init()
+    }
 }

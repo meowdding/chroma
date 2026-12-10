@@ -13,6 +13,12 @@
                 "adapter": "kotlin",
                 "value": "me.owdding.chroma.MeowddingChroma"
             }
+        ],
+        "me.owdding.chroma.codecs": [
+            {
+                "adapter": "kotlin",
+                "value": "me.owdding.chroma.ChromaCodecs"
+            }
         ]
     },
     "mixins": [

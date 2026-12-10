@@ -1,10 +1,15 @@
 package me.owdding.chroma.gradient
 
-import me.owdding.chroma.MeowddingChroma
+import com.mojang.serialization.MapCodec
+import me.owdding.chroma.MeowddingChroma.id
+import me.owdding.chroma.generated.MeowddingChromaCodecs
 import me.owdding.chroma.gradient.util.GradientDirection
 import me.owdding.chroma.gradient.util.GradientProvider
 import me.owdding.chroma.gradient.util.GradientShader
 import net.minecraft.resources.Identifier
+
+private val PRIDE_ID: Identifier = id("named_gradient")
+private val PRIDE_CODEC: MapCodec<PrideShader> = MeowddingChromaCodecs.getCodec<PrideShader>().fieldOf("name")
 
 public enum class PrideShader(colors: List<Int>, private val shader: GradientShader = GradientShader(colors)) : TextShader by shader, GradientProvider by shader.provider {
     RAINBOW(0xFF0000, 0xFF7F00, 0xFFFF00, 0x00FF00, 0x0000FF, 0x4B0082, 0x8B00FF),
@@ -18,7 +23,8 @@ public enum class PrideShader(colors: List<Int>, private val shader: GradientSha
     GENDERFLUID(0xFF76A4, 0xFFFFFF, 0xC011D7, 0x000000, 0x2F3CBE),
     ;
 
-    override val id: Identifier = MeowddingChroma.id("named_gradient")
+    override val id: Identifier = PRIDE_ID
+    override val codec: MapCodec<out TextShader> = PRIDE_CODEC
 
     constructor(vararg colors: Int) : this(colors.toList())
 
@@ -26,14 +32,8 @@ public enum class PrideShader(colors: List<Int>, private val shader: GradientSha
         return GradientShader(getColors(), direction, speed)
     }
 
-    //@PreInitModule
-    //companion object {
-    //    val ID = id("named_gradient")
-    //    val CODEC: MapCodec<PrideShader> = MeowddingLibCodecs.getCodec<PrideShader>().fieldOf("name")
-
-    //    @Subscription
-    //    private fun registerShaders(event: RegisterTextShaderEvent) {
-    //        event.register(ID, CODEC)
-    //    }
-    //}
+    public companion object {
+        public val ID: Identifier = PRIDE_ID
+        public val CODEC: MapCodec<PrideShader> = PRIDE_CODEC
+    }
 }

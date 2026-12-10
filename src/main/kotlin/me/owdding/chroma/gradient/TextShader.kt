@@ -4,11 +4,11 @@ import com.mojang.blaze3d.pipeline.RenderPipeline
 import me.owdding.chroma.internals.MemoizeUtil
 import net.minecraft.client.gui.Font
 import net.minecraft.client.renderer.pipeline.RenderPipelines
+import net.minecraft.client.renderer.rendertype.RenderSetup
 import net.minecraft.client.renderer.rendertype.RenderType
 import net.minecraft.network.chat.MutableComponent
 import net.minecraft.network.chat.Style
 import net.minecraft.resources.Identifier
-import net.minecraft.client.renderer.rendertype.RenderSetup
 
 //? if >= 26.4 {
 import net.minecraft.client.gui.GuiPipeline
@@ -88,7 +88,7 @@ internal fun createTextRenderType(
 }
 
 //? if >= 26.4 {
-@JvmName("createTextRenderType")
+@JvmName("createTextGuiPipeline")
 internal fun createTextGuiPipeline(
     shader: TextShader,
     grayScale: Boolean,

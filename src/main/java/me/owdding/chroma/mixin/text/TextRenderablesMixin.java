@@ -23,10 +23,10 @@ import net.minecraft.client.gui.GuiPipeline;
 public class TextRenderablesMixin {
 
     @WrapMethod(method = "guiPipeline")
-        //~ if >=26.4 'RenderPipeline' -> 'GuiPipeline'
+    //~ if >= 26.4 'RenderPipeline' -> 'GuiPipeline'
     private GuiPipeline meowddingchroma$usePipeline(Operation<GuiPipeline> original) {
         var holder = FontPipelineHolder.getHolder(this);
-        //? if >=26.4 {
+        //? if >= 26.4 {
         var pipeline = holder != null ? holder.meowddingchroma$getPipeline() : TextShaders.getActiveShader();
         var shader = TextShaders.pushShader$me_owdding_Meowdding_Chroma(pipeline);
         var result = original.call();
@@ -37,7 +37,7 @@ public class TextRenderablesMixin {
         if (pipeline == null) {
             return original.call();
         }
-        //~ if >=26.3 ');' -> ').getFirst();'
+        //~ if >= 26.3 ');' -> ').getFirst();'
         return pipeline.getPipelines(null, false).getFirst();
         *///?}
     }

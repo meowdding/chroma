@@ -16,7 +16,7 @@ import net.minecraft.util.ARGB
 import org.joml.Vector4f
 
 //? if < 26.4
-import net.minecraft.client.gui.Font
+//import net.minecraft.client.gui.Font
 
 /**
  * Storage for a basic Gradient

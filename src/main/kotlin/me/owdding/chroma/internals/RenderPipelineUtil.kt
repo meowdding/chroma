@@ -1,7 +1,8 @@
 package me.owdding.chroma.internals
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import me.owdding.chroma.accessor.RenderPipelineBuilderAccessor
+import net.minecraft.resources.Identifier
 import org.joml.Vector2f
 import org.joml.Vector3f
 import org.joml.Vector4f
@@ -55,3 +56,9 @@ internal fun RenderPipeline.Builder.withUniform(name: String): RenderPipeline.Bu
     //? else
     //this.withUniform(name, UNIFORM_BUFFER)
 }
+
+//? if >= 26.4 {
+internal fun RenderPipeline.Builder.withCustomLocation(id: Identifier) = apply {
+    (this as RenderPipelineBuilderAccessor).`meowddingchroma$withLocation`(id)
+}
+//? }

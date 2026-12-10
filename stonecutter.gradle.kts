@@ -1,3 +1,4 @@
+import com.github.javaparser.printer.concretesyntaxmodel.CsmElement.string
 import dev.kikugie.stonecutter.build.config.ReplacementContainer
 import org.gradle.api.publish.internal.component.DefaultAdhocSoftwareComponent
 import org.gradle.kotlin.dsl.support.serviceOf
@@ -7,7 +8,7 @@ plugins {
     `maven-publish`
 }
 
-stonecutter active "26.3"
+stonecutter active "26.4"
 
 stonecutter parameters {
     swaps["mod_version"] = "\"${project.version}\";"
@@ -53,6 +54,8 @@ stonecutter parameters {
     fun movePackage(from: String, to: String, callback: PackageMover.() -> Unit) = PackageMover(from, to).callback()
 
     val minecraft = "net.minecraft"
+    val blaze3d = "com.mojang.blaze3d"
+    val renderpearl = "com.mojang.renderpearl.api"
 
     replacements {
         string(current.parsed >= "1.21.11") {
@@ -63,15 +66,13 @@ stonecutter parameters {
             replace("classTweaker v2 named", "classTweaker v2 official")
         }
 
-        string(current.parsed > "26.2") {
-            val blaze3d = "com.mojang.blaze3d"
-            val renderpearl = "com.mojang.renderpearl.api"
+        string(current.version == "26.3") {
+            move("$blaze3d.pipeline.RenderPipeline", "$renderpearl.pipeline.RenderPipeline")
+            move("$blaze3d.vertex.VertexFormat", "$renderpearl.vertex.VertexFormat")
+        }
 
-            rename("EnderMan", "Enderman", "$minecraft.world.entity.monster")
+        string(current.parsed >= "26.3") {
             rename("DynamicUniformStorage", "DynamicGpuDataStorage", "$minecraft.client.renderer")
-            move("me.owdding.lib.platform.screens.*", "net.minecraft.client.input.*")
-
-            move("me.owdding.lib.platform.screens.BaseParentWidget", "earth.terrarium.olympus.client.components.base.BaseParentWidget")
 
             movePackage(blaze3d, renderpearl) {
                 moveRelative(
@@ -82,11 +83,9 @@ stonecutter parameters {
                     "pipeline.BlendFunction",
                     "pipeline.ColorTargetState",
                     "pipeline.DepthStencilState",
-                    "pipeline.RenderPipeline",
                     "textures.FilterMode",
                     "textures.GpuTexture",
                     "textures.GpuTextureView",
-                    "vertex.VertexFormat",
                 )
                 move(
                     "systems.RenderPass" to "commands.RenderPass",
@@ -97,8 +96,10 @@ stonecutter parameters {
                     "shaders.UniformType" to "pipeline.UniformType",
                 )
             }
+        }
 
-            rename("PipelineRenderer", "PipelineSubmit", "earth.terrarium.olympus.client.pipelines.renderer")
+        string(current.parsed >= "26.4") {
+            move("$minecraft.client.renderer.RenderPipelines", "$minecraft.client.renderer.pipeline.RenderPipelines")
         }
     }
 }

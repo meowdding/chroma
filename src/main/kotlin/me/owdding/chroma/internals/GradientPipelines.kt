@@ -1,54 +1,85 @@
 package me.owdding.chroma.internals
 
+import com.mojang.blaze3d.pipeline.RenderPipeline
+import com.mojang.blaze3d.vertex.DefaultVertexFormat
+import com.mojang.renderpearl.api.pipeline.BlendFunction
 import com.mojang.renderpearl.api.pipeline.ColorTargetState
 import com.mojang.renderpearl.api.pipeline.CompareOp
 import com.mojang.renderpearl.api.pipeline.DepthStencilState
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import me.owdding.chroma.MeowddingChroma.id
+import me.owdding.chroma.gradient.PipelineResult
 import me.owdding.chroma.gradient.util.GradientShader
 import me.owdding.chroma.gradient.util.GradientShader.Companion.appendGradient
-import net.minecraft.client.gui.Font
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.pipeline.RenderPipelines
 import java.util.Optional
 
-//? if >= 26.3
-import net.minecraft.client.renderer.oit.OitPipelineSet
+//? if >= 26.4 {
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
+import net.minecraft.client.renderer.BindGroupLayouts
+//? }
+
+//? if < 26.4
+//import net.minecraft.client.gui.Font
+//? if 26.3
+//import net.minecraft.client.renderer.oit.OitPipelineSet
 //? if 26.2
 //import com.mojang.renderpearl.api.pipeline.BindGroupLayout
 
-private fun RenderPipeline.Builder.applyShaderParams(shader: GradientShader, displayMode: Font.DisplayMode?): RenderPipeline.Builder {
-    return this.withLocation(id("gradient_text/${displayMode?.name?.lowercase()}${if (shader.grayscale) "_grayscale" else ""}"))
+//~ if >= 26.4 ': Font.DisplayMode?' -> ': RenderPipelines.TextParameters'
+private fun RenderPipeline.Builder.applyShaderParams(shader: GradientShader, parameters: RenderPipelines.TextParameters): RenderPipeline.Builder {
+    //~ if >= 26.4 '?.name?.lowercase()' -> '.variant.name', 'withLocation' -> 'withCustomLocation'
+    return this.withCustomLocation(id("gradient_text/${parameters.variant.name}${if (shader.grayscale) "_grayscale" else ""}"))
         .withVertexShader(id("text/gradient"))
         .withFragmentShader(id("text/gradient"))
         .apply {
-            if (shader.grayscale) {
-                withShaderDefine("IS_GRAYSCALE")
-            }
-
-            when (displayMode) {
-                Font.DisplayMode.SEE_THROUGH -> {
-                    withShaderDefine("IS_SEE_THROUGH")
-                    withDepthStencilState(Optional.empty())
-                }
-
-                Font.DisplayMode.POLYGON_OFFSET -> {
-                    withDepthStencilState(DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, true, 1.0F, 10.0F))
-                }
-
-                null -> {
-                    withShaderDefine("IS_GUI")
-                }
-
-                else -> {}
-            }
+            //? < 26.4
+            //if (shader.grayscale) withShaderDefine("IS_GRAYSCALE")
         }
         .appendGradient(shader)
 }
 
 internal object TextGradientPipelineUtils {
 
-    //? if >= 26.3 {
-    internal val pipelineCreator0: (GradientShader, Font.DisplayMode?) -> Pair<RenderPipeline, OitPipelineSet?> =
+    //? if >= 26.4 {
+    internal val pipelineCreator0: (GradientShader, RenderPipelines.TextParameters) -> PipelineResult = { shader, params ->
+        RenderPipelines.dynamicPipeline(shader to params, "meowdding:gradient_text_pipeline") { (gradient, parameters) ->
+            val builder = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+                .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+                .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+                .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+                .withVertexShader("core/text")
+                .withFragmentShader("core/text").
+                withPrimitiveTopology(PrimitiveTopology.QUADS)
+
+            if (parameters.variant.affectedByFogAndLight()) {
+                builder.withBindGroupLayout(BindGroupLayouts.FOG)
+                    .withBindGroupLayout(BindGroupLayouts.SAMPLER2)
+                    .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_LIGHTMAP_COLOR)
+                    .withShaderDefine("AFFECTED_BY_FOG_AND_LIGHT")
+            } else {
+                builder.withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
+            }
+
+            if (parameters.variant.isGrayscale) {
+                builder.withShaderDefine("IS_GRAYSCALE")
+            }
+
+            RenderPipelines.finishDynamicPipeline(builder, "text_" + parameters.variant.name().lowercase(), parameters.variant.supportsOit(), parameters.oitStage) { nonOitBuilder ->
+                nonOitBuilder.withColorTargetState(ColorTargetState(BlendFunction.TRANSLUCENT))
+                if (parameters.variant.hasPolygonOffset()) {
+                    nonOitBuilder.withDepthStencilState(DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, true, 1.0F, 10.0F))
+                } else if (parameters.variant.affectedByFogAndLight()) {
+                    nonOitBuilder.withDepthStencilState(DepthStencilState.DEFAULT)
+                } else {
+                    nonOitBuilder.withDepthStencilState(Optional.empty())
+                }
+
+                nonOitBuilder.applyShaderParams(gradient, parameters)
+            }
+        }
+    }
+    //?} elif 26.3 {
+    /*internal val pipelineCreator0: (GradientShader, Font.DisplayMode?) -> PipelineResult =
         MemoizeUtil.memoize { shader, displayMode ->
             val location = id("gradient_text/${displayMode?.name?.lowercase()}${if (shader.grayscale) "_grayscale" else ""}")
             val builder = RenderPipeline.builder(
@@ -70,8 +101,8 @@ internal object TextGradientPipelineUtils {
                 RenderPipeline.builder(snippet).withColorTargetState(ColorTargetState(TRANSLUCENT)).withLocation(location).build(),
             ) to RenderPipelines.register(OitPipelineSet.builder("meowdding/gradient_text_shader", builder).build())
         }
-    //? } elif 26.2 {
-    /*internal val pipelineCreator0: (GradientShader, Font.DisplayMode?) -> RenderPipeline = MemoizeUtil.memoize { shader, displayMode ->
+    *///?} elif 26.2 {
+    /*internal val pipelineCreator0: (GradientShader, Font.DisplayMode?) -> PipelineResult = MemoizeUtil.memoize { shader, displayMode ->
         RenderPipelines.register(
             RenderPipeline.builder(
                 *buildList {
@@ -88,7 +119,7 @@ internal object TextGradientPipelineUtils {
         )
     }
     *///? } elif 26.1 {
-    /*internal val pipelineCreator0: (GradientShader, Font.DisplayMode?) -> RenderPipeline = MemoizeUtil.memoize { shader, displayMode ->
+    /*internal val pipelineCreator0: (GradientShader, Font.DisplayMode?) -> PipelineResult = MemoizeUtil.memoize { shader, displayMode ->
         RenderPipelines.register(
             RenderPipeline.builder(RenderPipelines.TEXT_SNIPPET, RenderPipelines.FOG_SNIPPET)
                 .withSampler("Sampler0")

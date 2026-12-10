@@ -1,6 +1,6 @@
 package me.owdding.chroma.gradient.util
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.serialization.Codec
 import me.owdding.chroma.MeowddingChroma.id
 import me.owdding.chroma.generated.MeowddingChromaCodecs
@@ -10,10 +10,13 @@ import me.owdding.chroma.internals.TextGradientPipelineUtils
 import me.owdding.chroma.internals.withShaderDefine
 import me.owdding.chroma.internals.withUniform
 import me.owdding.ktcodecs.GenerateCodec
-import net.minecraft.client.gui.Font
+import net.minecraft.client.renderer.pipeline.RenderPipelines
 import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
 import org.joml.Vector4f
+
+//? if < 26.4
+//import net.minecraft.client.gui.Font
 
 /**
  * Storage for a basic Gradient
@@ -72,7 +75,8 @@ public data class GradientShader(
     }
 
     override val id: Identifier = id("gradient")
-    override val pipeline: (Font.DisplayMode?, Boolean) -> PipelineResult = { mode, _ -> TextGradientPipelineUtils.pipelineCreator0(this, mode) }
+    //~ if >= 26.4 '(Font.DisplayMode?, Boolean) ->' -> '(RenderPipelines.TextParameters) ->', 'mode, _ ->' -> 'parameters ->', 'mode)' -> 'parameters)'
+    override val pipeline: (RenderPipelines.TextParameters) -> PipelineResult = { parameters -> TextGradientPipelineUtils.pipelineCreator0(this, parameters) }
 
     override val useWhite: Boolean get() = true
     override val hasShadow: Boolean get() = true

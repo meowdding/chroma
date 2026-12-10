@@ -41,7 +41,7 @@ loom {
     runConfigs["client"].apply {
         preferGradleTask = true
         generateRunConfig = true
-        runDirectory = rootProject.file("run")
+        jvmArguments.addAll("-Dfabric.modsFolder=${stonecutter.current.version.replace(".", "")}Mods")
     }
 
     runs {

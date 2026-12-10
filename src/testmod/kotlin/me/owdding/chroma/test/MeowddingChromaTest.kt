@@ -21,7 +21,8 @@ import kotlin.math.sin
 
 object MeowddingChromaTest : ClientModInitializer {
     override fun onInitializeClient() {
-        HudElementRegistry.attachElementAfter(VanillaHudElements.SLEEP, id("chroma_test")) { graphics, _ ->
+        //~ if >= 26.4 'graphics, _' -> 'graphics'
+        HudElementRegistry.attachElementAfter(VanillaHudElements.SLEEP, id("chroma_test")) { graphics ->
             val font = Minecraft.getInstance().font
 
             var y = 14

@@ -25,7 +25,7 @@ dependencies {
 
 ### Minecraft Versions
 
-Currently, the only supported Minecraft Versions are `26.1.x`, `26.2`, `26.3`, and `26.4.x` with future (back)-ports planned.
+Currently, the only supported Minecraft Versions are `26.1 (26.1.x)`, `26.2`, `26.3`, and `26.4 (26.4.x)` with future (back)-ports planned.
 
 ### Documentation
 

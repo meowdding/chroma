@@ -155,11 +155,13 @@ autoMixins {
 }
 
 tasks.named<Jar>("jar") {
-    archiveClassifier = stonecutter.current.version
+    archiveClassifier.set("")
+    archiveFileName.set("${archiveName}-${project.version}+${stonecutter.current.version}.jar")
 }
 
 tasks.named<Jar>("sourcesJar") {
-    archiveClassifier = "${stonecutter.current.version}-sources"
+    archiveClassifier.set("sources")
+    archiveFileName.set("${archiveName}-${project.version}+${stonecutter.current.version}-sources.jar")
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
 }
 
@@ -185,7 +187,7 @@ tasks.named("build") {
         val mcVersion = this.inputs.properties["mc_version"]
         val archiveName = this.inputs.properties["archive_name"]
 
-        val targetFile = Path(projectDir).resolve("build/libs/${archiveName}-$version-${mcVersion}.jar")
+        val targetFile = Path(projectDir).resolve("build/libs/${archiveName}-$version+${mcVersion}.jar")
         targetFile.createParentDirectories()
         targetFile.writeBytes(from.readBytes())
     }

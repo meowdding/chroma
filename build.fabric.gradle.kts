@@ -3,8 +3,13 @@
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import java.nio.file.StandardCopyOption
+import kotlin.io.path.Path
+import kotlin.io.path.absolutePathString
 import kotlin.io.path.copyTo
+import kotlin.io.path.createParentDirectories
 import kotlin.io.path.deleteIfExists
+import kotlin.io.path.readBytes
+import kotlin.io.path.writeBytes
 
 plugins {
     id("dev.kikugie.loom-back-compat")
@@ -14,8 +19,8 @@ plugins {
     id("versioned-catalogues")
 }
 
-version = "${project.version}+${sc.current.version}"
-base.archivesName = "Meowdding-Chroma"
+val archiveName = "Meowdding-Chroma"
+base.archivesName = archiveName
 
 val requiredJava: JavaVersion = when {
     sc.current.parsed >= "26.1" -> JavaVersion.VERSION_25
@@ -150,15 +155,40 @@ autoMixins {
 }
 
 tasks.named<Jar>("jar") {
-    archiveClassifier = "${stonecutter.current.version}-main"
+    archiveClassifier = stonecutter.current.version
 }
 
 tasks.named<Jar>("sourcesJar") {
     archiveClassifier = "${stonecutter.current.version}-sources"
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
 }
 
 tasks.withType<Jar> {
-    archiveBaseName = "meowdding-chroma"
+    archiveBaseName = archiveName
+}
+
+
+tasks.named("build") {
+    val files = tasks.named("jar").map { it.outputs.files }
+    inputs.properties(
+        "project_name" to project.name,
+        "project_dir" to rootProject.projectDir.toPath().absolutePathString(),
+        "mc_version" to stonecutter.current.version,
+        "version" to project.version.toString(),
+        "archive_name" to archiveName
+    )
+
+    doLast {
+        val from = files.get().files.first().toPath()
+        val projectDir = this.inputs.properties["project_dir"].toString()
+        val version = this.inputs.properties["version"]
+        val mcVersion = this.inputs.properties["mc_version"]
+        val archiveName = this.inputs.properties["archive_name"]
+
+        val targetFile = Path(projectDir).resolve("build/libs/${archiveName}-$version-${mcVersion}.jar")
+        targetFile.createParentDirectories()
+        targetFile.writeBytes(from.readBytes())
+    }
 }
 
 

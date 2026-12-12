@@ -28,17 +28,17 @@ object MeowddingChromaTest : ClientModInitializer {
             var y = 14
 
             mapOf(
-                Component.literal("Lorem ipsum dolor sit amet, consetetur sadipscing elitr,") to PrideShader.RAINBOW.withDirectionAndSpeed(),
+                Component.literal("Lorem ipsum dolor sit amet, consetetur sadipscing elitr,") to PrideShader.RAINBOW.withParams(),
                 Component.literal("sed diam nonumy eirmod tempor invidunt ut labore et dolore")
-                    .withStyle(ChatFormatting.ITALIC) to PrideShader.BISEXUAL.withDirectionAndSpeed(DOWN, 4f),
+                    .withStyle(ChatFormatting.ITALIC) to PrideShader.BISEXUAL.withParams(DOWN, 4f),
                 Component.literal("magna aliquyam erat, sed diam voluptua.")
-                    .withStyle(ChatFormatting.BOLD) to PrideShader.ASEXUAL.withDirectionAndSpeed(DOWN_RIGHT, 10f),
+                    .withStyle(ChatFormatting.BOLD) to PrideShader.ASEXUAL.withParams(DOWN_RIGHT, 10f),
                 Component.literal("At vero eos et accusam et justo duo dolores et ea rebum.")
-                    .withStyle(ChatFormatting.STRIKETHROUGH) to PrideShader.TRANS.withDirectionAndSpeed(UP, 3f),
+                    .withStyle(ChatFormatting.STRIKETHROUGH) to PrideShader.TRANS.withParams(UP, 3f),
                 Component.literal("Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.")
-                    .withStyle(ChatFormatting.UNDERLINE) to PrideShader.PANSEXUAL.withDirectionAndSpeed(LEFT, 2f),
+                    .withStyle(ChatFormatting.UNDERLINE) to PrideShader.PANSEXUAL.withParams(LEFT, 2f),
                 Component.literal("Lorem ipsum dolor sit amet, consetetur sadipscing elitr,")
-                    .withStyle(ChatFormatting.OBFUSCATED) to PrideShader.LESBIAN.withDirectionAndSpeed(UP_RIGHT, 1f),
+                    .withStyle(ChatFormatting.OBFUSCATED) to PrideShader.LESBIAN.withParams(UP_RIGHT, 1f),
             ).entries.forEach { (str, shader) ->
                 graphics.text(font, str.withTextShader(shader), 10, y, -1)
                 y += font.lineHeight
@@ -63,7 +63,7 @@ object MeowddingChromaTest : ClientModInitializer {
             y += 10
 
             val texture = Identifier.fromNamespaceAndPath("meowdding-chroma-testmod", "background")
-            graphics.blitSprite(TexturedGradient.guiTexturedGradient(PrideShader.RAINBOW.withDirectionAndSpeed()), texture, 10, y, 30, 15)
+            graphics.blitSprite(TexturedGradient.guiTexturedGradient(PrideShader.RAINBOW.withParams()), texture, 10, y, 30, 15)
 
             bounce(graphics)
         }

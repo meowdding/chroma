@@ -28,8 +28,8 @@ public enum class PrideShader(colors: List<Int>, private val shader: GradientSha
 
     constructor(vararg colors: Int) : this(colors.toList())
 
-    public fun withDirectionAndSpeed(direction: GradientDirection = RIGHT, speed: Float = 1f): GradientShader {
-        return GradientShader(getColors(), direction, speed)
+    public fun withParams(direction: GradientDirection = RIGHT, speed: Float = 1f, width: Float = 1f): GradientShader {
+        return GradientShader(getColors(), direction, speed = speed, width = width)
     }
 
     public companion object {

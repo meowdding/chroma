@@ -64,14 +64,8 @@ loom {
 repositories {
     fun scopedMaven(url: String, vararg paths: String) = exclusiveContent { forRepository { maven(url) }; filter { paths.forEach(::includeGroupAndSubgroups) } }
     mavenCentral()
-    scopedMaven(
-        "https://maven.teamresourceful.com/repository/maven-public/",
-        "earth.terrarium",
-        "com.teamresourceful",
-        "tech.thatgravyboat",
-        "me.owdding",
-        "com.terraformersmc",
-    )
+    scopedMaven("https://maven.teamresourceful.com/repository/maven-public/", "me.owdding")
+    scopedMaven("https://maven.nucleoid.xyz/", "eu.pb4")
 }
 
 dependencies {
@@ -82,6 +76,8 @@ dependencies {
     modImplementation(versionedCatalog["fabric-language-kotlin"])
 
     modImplementation(versionedCatalog["fabric-api"])
+
+    compileOnly(versionedCatalog["placeholders"])
 
     compileOnly(versionedCatalog["meowdding.ktmodules"])
     compileOnly(versionedCatalog["meowdding.ktcodecs"])

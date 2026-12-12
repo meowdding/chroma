@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import me.owdding.chroma.gradient.TextShaders;
 import net.minecraft.client.gui.GuiPipeline;
 //? } else
-//import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+//import com.mojang.blaze3d.pipeline.RenderPipeline;
 
 @Mixin(targets = {
     "net.minecraft.client.gui.font.glyphs.BakedSheetGlyph$GlyphInstance",

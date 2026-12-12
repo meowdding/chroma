@@ -17,7 +17,6 @@ import java.util.Optional
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
 import net.minecraft.client.renderer.BindGroupLayouts
 //? }
-
 //? if < 26.4
 //import net.minecraft.client.gui.Font
 //? if 26.3
@@ -32,8 +31,21 @@ private fun RenderPipeline.Builder.applyShaderParams(shader: GradientShader, par
         .withVertexShader(id("text/gradient"))
         .withFragmentShader(id("text/gradient"))
         .apply {
-            //? < 26.4
-            //if (shader.grayscale) withShaderDefine("IS_GRAYSCALE")
+            //? if < 26.4 {
+            /*if (shader.grayscale) withShaderDefine("IS_GRAYSCALE")
+            when (parameters) {
+                Font.DisplayMode.SEE_THROUGH -> {
+                    withShaderDefine("IS_SEE_THROUGH")
+                    withDepthStencilState(Optional.empty())
+                }
+
+                Font.DisplayMode.POLYGON_OFFSET -> {
+                    withDepthStencilState(DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, true, 1.0F, 10.0F))
+                }
+
+                null -> withShaderDefine("IS_GUI")
+                else -> {}
+            }*///?}
         }
         .appendGradient(shader)
 }

@@ -1,5 +1,6 @@
 package me.owdding.chroma.gradient
 
+import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import me.owdding.chroma.MeowddingChroma.id
 import me.owdding.chroma.generated.MeowddingChromaCodecs
@@ -9,7 +10,9 @@ import me.owdding.chroma.gradient.util.GradientShader
 import net.minecraft.resources.Identifier
 
 private val PRIDE_ID: Identifier = id("named_gradient")
-private val PRIDE_CODEC: MapCodec<PrideShader> = MeowddingChromaCodecs.getCodec<PrideShader>().fieldOf("name")
+private val PRIDE_CODEC: MapCodec<PrideShader> = Codec.lazyInitialized {
+    MeowddingChromaCodecs.getCodec<PrideShader>()
+}.fieldOf("name")
 
 public enum class PrideShader(colors: List<Int>, private val shader: GradientShader = GradientShader(colors)) : TextShader by shader, GradientProvider by shader.provider {
     RAINBOW(0xFF0000, 0xFF7F00, 0xFFFF00, 0x00FF00, 0x0000FF, 0x4B0082, 0x8B00FF),

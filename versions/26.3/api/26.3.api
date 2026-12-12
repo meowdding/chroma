@@ -1,3 +1,20 @@
+public abstract interface class me/owdding/chroma/ChromaCodecEntrypoint {
+	public abstract fun registerTextShaderCodecs (Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;)V
+}
+
+public final class me/owdding/chroma/ChromaCodecs : me/owdding/chroma/ChromaCodecEntrypoint {
+	public static final field INSTANCE Lme/owdding/chroma/ChromaCodecs;
+	public final fun getCOMPONENT_WITH_SHADER_CODEC ()Lcom/mojang/serialization/Codec;
+	public final fun getSTYLE_WITH_SHADER_CODEC ()Lcom/mojang/serialization/Codec;
+	public final fun getTEXT_SHADER_CODEC ()Lcom/mojang/serialization/Codec;
+	public final fun init ()V
+	public fun registerTextShaderCodecs (Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;)V
+}
+
+public final class me/owdding/chroma/ChromaCodecsKt {
+	public static final field ENTRYPOINT Ljava/lang/String;
+}
+
 public final class me/owdding/chroma/MeowddingChroma : net/fabricmc/api/ModInitializer {
 	public static final field ID Ljava/lang/String;
 	public static final field INSTANCE Lme/owdding/chroma/MeowddingChroma;
@@ -36,6 +53,7 @@ public final class me/owdding/chroma/gradient/GradientFill {
 public final class me/owdding/chroma/gradient/PrideShader : java/lang/Enum, me/owdding/chroma/gradient/TextShader, me/owdding/chroma/gradient/util/GradientProvider {
 	public static final field ASEXUAL Lme/owdding/chroma/gradient/PrideShader;
 	public static final field BISEXUAL Lme/owdding/chroma/gradient/PrideShader;
+	public static final field Companion Lme/owdding/chroma/gradient/PrideShader$Companion;
 	public static final field GAY Lme/owdding/chroma/gradient/PrideShader;
 	public static final field GENDERFLUID Lme/owdding/chroma/gradient/PrideShader;
 	public static final field LESBIAN Lme/owdding/chroma/gradient/PrideShader;
@@ -44,6 +62,7 @@ public final class me/owdding/chroma/gradient/PrideShader : java/lang/Enum, me/o
 	public static final field RAINBOW Lme/owdding/chroma/gradient/PrideShader;
 	public static final field TRANS Lme/owdding/chroma/gradient/PrideShader;
 	public fun cacheType ()Ljava/lang/Object;
+	public fun getCodec ()Lcom/mojang/serialization/MapCodec;
 	public fun getColors ()Ljava/util/List;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public fun getHasShadow ()Ljava/lang/Boolean;
@@ -59,7 +78,13 @@ public final class me/owdding/chroma/gradient/PrideShader : java/lang/Enum, me/o
 	public static synthetic fun withDirectionAndSpeed$default (Lme/owdding/chroma/gradient/PrideShader;Lme/owdding/chroma/gradient/util/GradientDirection;FILjava/lang/Object;)Lme/owdding/chroma/gradient/util/GradientShader;
 }
 
+public final class me/owdding/chroma/gradient/PrideShader$Companion {
+	public final fun getCODEC ()Lcom/mojang/serialization/MapCodec;
+	public final fun getID ()Lnet/minecraft/resources/Identifier;
+}
+
 public abstract interface class me/owdding/chroma/gradient/TextShader {
+	public abstract fun getCodec ()Lcom/mojang/serialization/MapCodec;
 	public fun getHasShadow ()Ljava/lang/Boolean;
 	public abstract fun getId ()Lnet/minecraft/resources/Identifier;
 	public abstract fun getPipeline ()Lkotlin/jvm/functions/Function2;
@@ -149,6 +174,7 @@ public final class me/owdding/chroma/gradient/util/GradientShader : me/owdding/c
 	public final fun copy (Lme/owdding/chroma/gradient/util/GradientProvider;Lme/owdding/chroma/gradient/util/GradientDirection;FFZ)Lme/owdding/chroma/gradient/util/GradientShader;
 	public static synthetic fun copy$default (Lme/owdding/chroma/gradient/util/GradientShader;Lme/owdding/chroma/gradient/util/GradientProvider;Lme/owdding/chroma/gradient/util/GradientDirection;FFZILjava/lang/Object;)Lme/owdding/chroma/gradient/util/GradientShader;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getCodec ()Lcom/mojang/serialization/MapCodec;
 	public final fun getDirection ()Lme/owdding/chroma/gradient/util/GradientDirection;
 	public final fun getGrayscale ()Z
 	public fun getHasShadow ()Ljava/lang/Boolean;
@@ -166,7 +192,8 @@ public final class me/owdding/chroma/gradient/util/GradientShader : me/owdding/c
 }
 
 public final class me/owdding/chroma/gradient/util/GradientShader$Companion {
-	public final fun getCODEC ()Lcom/mojang/serialization/Codec;
+	public final fun getCODEC ()Lcom/mojang/serialization/MapCodec;
+	public final fun getID ()Lnet/minecraft/resources/Identifier;
 }
 
 public abstract interface class me/owdding/chroma/helper/TextShaderHolder {

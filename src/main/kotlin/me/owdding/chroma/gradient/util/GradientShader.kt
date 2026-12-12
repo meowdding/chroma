@@ -1,7 +1,7 @@
 package me.owdding.chroma.gradient.util
 
 import com.mojang.blaze3d.pipeline.RenderPipeline
-import com.mojang.serialization.Codec
+import com.mojang.serialization.MapCodec
 import me.owdding.chroma.MeowddingChroma.id
 import me.owdding.chroma.generated.MeowddingChromaCodecs
 import me.owdding.chroma.gradient.PipelineResult
@@ -74,7 +74,9 @@ public data class GradientShader(
         return result
     }
 
-    override val id: Identifier = id("gradient")
+    override val id: Identifier = ID
+    override val codec: MapCodec<out TextShader> = CODEC
+
     //~ if >= 26.4 '(Font.DisplayMode?, Boolean) ->' -> '(RenderPipelines.TextParameters) ->', 'mode, _ ->' -> 'parameters ->', 'mode)' -> 'parameters)'
     override val pipeline: (RenderPipelines.TextParameters) -> PipelineResult = { parameters -> TextGradientPipelineUtils.pipelineCreator0(this, parameters) }
 
@@ -82,7 +84,8 @@ public data class GradientShader(
     override val hasShadow: Boolean get() = true
 
     public companion object {
-        public val CODEC: Codec<GradientShader> = MeowddingChromaCodecs.getCodec<GradientShader>()
+        public val CODEC: MapCodec<GradientShader> = MeowddingChromaCodecs.GradientShaderCodec
+        public val ID: Identifier = id("gradient")
 
         internal fun RenderPipeline.Builder.appendGradient(shader: GradientShader): RenderPipeline.Builder = apply {
             withUniform("MeowddingChromaUniform")

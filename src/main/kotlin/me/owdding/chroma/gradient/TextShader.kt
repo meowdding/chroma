@@ -1,6 +1,7 @@
 package me.owdding.chroma.gradient
 
 import com.mojang.blaze3d.pipeline.RenderPipeline
+import com.mojang.serialization.MapCodec
 import me.owdding.chroma.internals.MemoizeUtil
 import net.minecraft.client.gui.Font
 import net.minecraft.client.renderer.pipeline.RenderPipelines
@@ -116,6 +117,7 @@ public typealias PipelineResult = RenderPipeline
 public interface TextShader {
 
     public val id: Identifier
+    public val codec: MapCodec<out TextShader>
 
     //~ if >= 26.4 '(Font.DisplayMode?, Boolean)' -> '(RenderPipelines.TextParameters)'
     public val pipeline: (RenderPipelines.TextParameters) -> PipelineResult

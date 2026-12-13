@@ -12,10 +12,7 @@ import net.minecraft.resources.Identifier
 internal interface IrisCompatability {
     fun registerText(renderPipeline: RenderPipeline) {}
 
-    companion object : IrisCompatability by resolve() {
-        init {
-        }
-    }
+    companion object : IrisCompatability by resolve()
 }
 private object IrisCompatNoOp : IrisCompatability
 

@@ -11,6 +11,7 @@ import me.owdding.chroma.gradient.PipelineResult
 import me.owdding.chroma.gradient.util.GradientShader
 import me.owdding.chroma.gradient.util.GradientShader.Companion.appendGradient
 import net.minecraft.client.renderer.pipeline.RenderPipelines
+import me.owdding.chroma.compat.iris.IrisCompatability
 import java.util.Optional
 
 //? if >= 26.4 {
@@ -26,8 +27,15 @@ import net.minecraft.client.renderer.BindGroupLayouts
 
 //~ if >= 26.4 ': Font.DisplayMode?' -> ': RenderPipelines.TextParameters'
 private fun RenderPipeline.Builder.applyShaderParams(shader: GradientShader, parameters: RenderPipelines.TextParameters): RenderPipeline.Builder {
+    val extra = buildString {
+        if (shader.grayscale) append("_grayscale")
+
+        //? if >= 26.4
+        parameters.oitStage?.name?.lowercase()?.let { append("/$it") }
+    }
+
     //~ if >= 26.4 '?.name?.lowercase()' -> '.variant.name', 'withLocation' -> 'withCustomLocation'
-    return this.withCustomLocation(id("gradient_text/${parameters.variant.name}${if (shader.grayscale) "_grayscale" else ""}"))
+    return this.withCustomLocation(id("gradient_text/${parameters.variant.name}$extra"))
         .withVertexShader(id("text/gradient"))
         .withFragmentShader(id("text/gradient"))
         .apply {
@@ -88,6 +96,8 @@ internal object TextGradientPipelineUtils {
 
                 nonOitBuilder.applyShaderParams(gradient, parameters)
             }
+        }.also {
+            IrisCompatability.registerText(it)
         }
     }
     //?} elif 26.3 {
@@ -111,7 +121,13 @@ internal object TextGradientPipelineUtils {
 
             RenderPipelines.register(
                 RenderPipeline.builder(snippet).withColorTargetState(ColorTargetState(TRANSLUCENT)).withLocation(location).build(),
-            ) to RenderPipelines.register(OitPipelineSet.builder("meowdding/gradient_text_shader", builder).build())
+            ).also {
+                IrisCompatability.registerText(it)
+            } to RenderPipelines.register(OitPipelineSet.builder("meowdding/gradient_text_shader", builder).build()).also {
+                IrisCompatability.registerText(it.accumulatePipeline)
+                IrisCompatability.registerText(it.transmittancePipeline)
+                IrisCompatability.registerText(it.depthBoundsPipeline)
+            }
         }
     *///?} elif 26.2 {
     /*internal val pipelineCreator0: (GradientShader, Font.DisplayMode?) -> PipelineResult = MemoizeUtil.memoize { shader, displayMode ->
@@ -128,7 +144,9 @@ internal object TextGradientPipelineUtils {
                 .applyShaderParams(shader, displayMode)
                 .withBindGroupLayout(BindGroupLayout.builder().build())
                 .build(),
-        )
+        ).also {
+            IrisCompatability.registerText(it)
+        }
     }
     *///? } elif 26.1 {
     /*internal val pipelineCreator0: (GradientShader, Font.DisplayMode?) -> PipelineResult = MemoizeUtil.memoize { shader, displayMode ->
@@ -138,7 +156,9 @@ internal object TextGradientPipelineUtils {
                 .withDepthStencilState(DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false, -1f, -10f))
                 .applyShaderParams(shader, displayMode)
                 .build(),
-        )
+        ).also {
+            IrisCompatability.registerText(it)
+        }
     }
     *///?}
 }

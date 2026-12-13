@@ -79,6 +79,7 @@ dependencies {
     modImplementation(versionedCatalog["fabric-api"])
 
     compileOnly(versionedCatalog["placeholders"])
+    compileOnly(versionedCatalog["iris"])
 
     compileOnly(versionedCatalog["meowdding.ktmodules"])
     compileOnly(versionedCatalog["meowdding.ktcodecs"])

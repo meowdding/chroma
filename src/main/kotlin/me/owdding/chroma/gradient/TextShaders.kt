@@ -1,9 +1,6 @@
 package me.owdding.chroma.gradient
 
-import com.mojang.serialization.Codec
-import com.mojang.serialization.MapCodec
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.resources.Identifier
 import org.jetbrains.annotations.ApiStatus
 
 public object TextShaders {
@@ -24,21 +21,4 @@ public object TextShaders {
         action()
         activeShader = null
     }
-
-    private val codecRegistry by lazy {
-        val registry = mutableMapOf<Identifier, MapCodec<out TextShader>>()
-        //RegisterTextShaderEvent(registry).post(SkyBlockAPI.eventBus)
-        registry
-    }
-
-    public val CODEC: Codec<TextShader> = Identifier.CODEC.dispatch({ it.id }, { codecRegistry[it]!! })
-
-    /*@Subscription
-    private fun register(event: RegisterTextShaderEvent) {
-        event.register(GradientTextShader.ID, GradientTextShader.CODEC)
-
-        Text.of {
-            this.textShader = PrideShader.BISEXUAL
-        }
-    }*/
 }

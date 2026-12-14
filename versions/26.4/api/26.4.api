@@ -143,7 +143,6 @@ public final class me/owdding/chroma/gradient/TextShaderKt {
 public final class me/owdding/chroma/gradient/TextShaders {
 	public static final field INSTANCE Lme/owdding/chroma/gradient/TextShaders;
 	public static final fun getActiveShader ()Lme/owdding/chroma/gradient/TextShader;
-	public final fun getCODEC ()Lcom/mojang/serialization/Codec;
 	public final fun pushPop (Lme/owdding/chroma/gradient/TextShader;Lkotlin/jvm/functions/Function0;)V
 	public static final fun setActiveShader (Lme/owdding/chroma/gradient/TextShader;)V
 	public final fun withTextShader (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lme/owdding/chroma/gradient/TextShader;Lkotlin/jvm/functions/Function0;)V

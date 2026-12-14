@@ -4,6 +4,7 @@ import com.mojang.datafixers.util.Either
 import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
+import me.owdding.chroma.ChromaCodecs
 import me.owdding.chroma.gradient.TextShaders
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.ComponentContents
@@ -44,7 +45,7 @@ internal object CustomComponentCodec {
     public val STYLE_WITH_SHADER_CODEC: MapCodec<Style> = RecordCodecBuilder.mapCodec {
         it.group(
             Style.Serializer.MAP_CODEC.forGetter(Function.identity()),
-            TextShaders.CODEC.optionalFieldOf("text_shader").forNullGetter { style -> style.`meowddingchroma$getTextShader`() },
+            ChromaCodecs.TEXT_SHADER_CODEC.optionalFieldOf("text_shader").forNullGetter { style -> style.`meowddingchroma$getTextShader`() },
         ).apply(it) { style, shader ->
             style.`meowddingchroma$withTextShader`(shader.getOrNull())
         }

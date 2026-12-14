@@ -20,7 +20,7 @@ public interface ChromaCodecEntrypoint {
 
 public object ChromaCodecs : ChromaCodecEntrypoint {
     private val textCodecMapper: ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<out TextShader>> = ExtraCodecs.LateBoundIdMapper()
-    public val TEXT_SHADER_CODEC: Codec<out TextShader> = textCodecMapper.codec(Identifier.CODEC).dispatch({ it.codec }) { it }
+    public val TEXT_SHADER_CODEC: Codec<TextShader> = textCodecMapper.codec(Identifier.CODEC).dispatch({ it.codec }) { it }
     public val STYLE_WITH_SHADER_CODEC: Codec<Style> = CustomComponentCodec.STYLE_WITH_SHADER_CODEC.codec()
     public val COMPONENT_WITH_SHADER_CODEC: Codec<Component> = CustomComponentCodec.CUSTOM_COMPONENT_CODEC
 

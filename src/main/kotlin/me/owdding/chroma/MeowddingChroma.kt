@@ -1,6 +1,5 @@
 package me.owdding.chroma
 
-import me.owdding.chroma.compat.iris.IrisCompatability
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.loader.api.FabricLoader
 import net.fabricmc.loader.api.ModContainer

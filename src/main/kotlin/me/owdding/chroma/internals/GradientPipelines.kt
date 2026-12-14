@@ -7,11 +7,11 @@ import com.mojang.renderpearl.api.pipeline.ColorTargetState
 import com.mojang.renderpearl.api.pipeline.CompareOp
 import com.mojang.renderpearl.api.pipeline.DepthStencilState
 import me.owdding.chroma.MeowddingChroma.id
+import me.owdding.chroma.compat.iris.IrisCompatability
 import me.owdding.chroma.gradient.PipelineResult
 import me.owdding.chroma.gradient.util.GradientShader
 import me.owdding.chroma.gradient.util.GradientShader.Companion.appendGradient
 import net.minecraft.client.renderer.pipeline.RenderPipelines
-import me.owdding.chroma.compat.iris.IrisCompatability
 import java.util.Optional
 
 //? if >= 26.4 {

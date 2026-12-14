@@ -4,10 +4,8 @@ import com.mojang.datafixers.util.Either
 import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
-import me.owdding.chroma.ChromaCodecs.STYLE_WITH_SHADER_CODEC
 import me.owdding.chroma.gradient.TextShaders
 import net.minecraft.network.chat.Component
-import net.minecraft.network.chat.Component.literal
 import net.minecraft.network.chat.ComponentContents
 import net.minecraft.network.chat.ComponentSerialization
 import net.minecraft.network.chat.MutableComponent
@@ -22,7 +20,6 @@ import net.minecraft.network.chat.contents.TranslatableContents
 import net.minecraft.util.ExtraCodecs
 import java.util.Optional
 import java.util.function.Function
-import kotlin.collections.fold
 import kotlin.jvm.optionals.getOrNull
 
 internal object CustomComponentCodec {

@@ -2,9 +2,6 @@ package me.owdding.chroma.compat.iris
 
 import com.mojang.blaze3d.pipeline.RenderPipeline
 import net.fabricmc.loader.api.FabricLoader
-import net.irisshaders.iris.api.v0.IrisApi
-import net.irisshaders.iris.api.v0.IrisProgram
-import net.irisshaders.iris.api.v0.IrisShadowProgram
 import net.irisshaders.iris.pipeline.IrisPipelines
 import net.irisshaders.iris.pipeline.programs.ShaderKey
 import net.minecraft.resources.Identifier

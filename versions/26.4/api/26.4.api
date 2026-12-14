@@ -78,6 +78,8 @@ public final class me/owdding/chroma/gradient/GradientFill {
 }
 
 public final class me/owdding/chroma/gradient/PrideShader : java/lang/Enum, me/owdding/chroma/gradient/TextShader, me/owdding/chroma/gradient/util/GradientProvider {
+	public static final field AROACE Lme/owdding/chroma/gradient/PrideShader;
+	public static final field AROMANTIC Lme/owdding/chroma/gradient/PrideShader;
 	public static final field ASEXUAL Lme/owdding/chroma/gradient/PrideShader;
 	public static final field BISEXUAL Lme/owdding/chroma/gradient/PrideShader;
 	public static final field Companion Lme/owdding/chroma/gradient/PrideShader$Companion;

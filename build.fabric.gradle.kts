@@ -153,12 +153,12 @@ autoMixins {
 }
 
 tasks.named<Jar>("jar") {
-    archiveClassifier.set("")
+    archiveClassifier.set("${stonecutter.current.version}-main")
     archiveFileName.set("${archiveName}-${project.version}+${stonecutter.current.version}.jar")
 }
 
 tasks.named<Jar>("sourcesJar") {
-    archiveClassifier.set("sources")
+    archiveClassifier.set("${stonecutter.current.version}-sources")
     archiveFileName.set("${archiveName}-${project.version}+${stonecutter.current.version}-sources.jar")
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
 }
@@ -207,7 +207,6 @@ kotlin {
 }
 
 tasks.named("checkKotlinAbi") { enabled = false }
-
 
 tasks.named("updateKotlinAbi") {
     mustRunAfter("copyApiData")

@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Version](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fmaven.teamresourceful.com%2Frepository%2Fmaven-public%2Fme%2Fowdding%2Fchroma%2Fmaven-metadata.xml&strategy=highestVersion&filter=4.*&style=for-the-badge&label=Version)
+![Version](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fmaven.teamresourceful.com%2Frepository%2Fmaven-public%2Fme%2Fowdding%2Fchroma%2Fmaven-metadata.xml&strategy=highestVersion&style=for-the-badge&label=Version)
 
 </div>
 

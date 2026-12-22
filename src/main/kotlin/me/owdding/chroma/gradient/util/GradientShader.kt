@@ -9,6 +9,7 @@ import me.owdding.chroma.gradient.TextShader
 import me.owdding.chroma.internals.TextGradientPipelineUtils
 import me.owdding.chroma.internals.withShaderDefine
 import me.owdding.chroma.internals.withUniform
+import me.owdding.ktcodecs.FieldNames
 import me.owdding.ktcodecs.GenerateCodec
 import net.minecraft.client.renderer.pipeline.RenderPipelines
 import net.minecraft.resources.Identifier
@@ -30,7 +31,7 @@ import org.joml.Vector4f
  */
 @GenerateCodec
 public data class GradientShader(
-    val provider: GradientProvider,
+    @FieldNames("providers", "colors") val provider: GradientProvider,
     val direction: GradientDirection = RIGHT,
     val speed: Float = 1f,
     val width: Float = 1f,

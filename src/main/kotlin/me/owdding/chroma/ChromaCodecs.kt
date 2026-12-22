@@ -34,5 +34,9 @@ public object ChromaCodecs : ChromaCodecEntrypoint {
     override fun registerTextShaderCodecs(idMapper: ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<out TextShader>>) {
         idMapper.put(GradientShader.ID, GradientShader.CODEC)
         idMapper.put(PrideShader.ID, PrideShader.CODEC)
+
+        // these can only ever be serialized from
+        idMapper.put(Identifier.fromNamespaceAndPath("meowdding-lib", "gradient"), MapCodec.recursive<GradientShader>("fake_gradient") { GradientShader.CODEC })
+        idMapper.put(Identifier.fromNamespaceAndPath("meowdding-lib", "named_gradient"), MapCodec.recursive<PrideShader>("fake_named_gradient") { PrideShader.CODEC })
     }
 }

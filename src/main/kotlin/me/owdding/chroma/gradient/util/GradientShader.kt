@@ -31,12 +31,13 @@ import org.joml.Vector4f
  */
 @GenerateCodec
 public data class GradientShader(
-    @FieldNames("providers", "colors") val provider: GradientProvider,
+    @FieldNames("provider", "providers", "colors") val provider: GradientProvider,
     val direction: GradientDirection = RIGHT,
     val speed: Float = 1f,
     val width: Float = 1f,
     val grayscale: Boolean = false,
 ) : TextShader {
+
     public constructor(
         colors: List<Int>,
         direction: GradientDirection = RIGHT,
@@ -92,7 +93,7 @@ public data class GradientShader(
             withUniform("MeowddingChromaUniform")
             withShaderDefine(
                 "COLORS",
-                shader.provider
+                shader.provider.orWhite()
                     .getColors()
                     .map { color -> Vector4f(ARGB.redFloat(color), ARGB.greenFloat(color), ARGB.blueFloat(color), ARGB.alphaFloat(color)) }
                     .toTypedArray(),

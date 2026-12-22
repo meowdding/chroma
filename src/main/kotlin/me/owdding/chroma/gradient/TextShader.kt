@@ -19,15 +19,15 @@ import net.minecraft.client.renderer.pipeline.variant.TextRenderPipelineVariant
 //import net.minecraft.client.renderer.oit.OitPipelineSet
 
 //? if >= 26.4 {
-private val GUI_TEXT_RENDER_PIPELINE_CACHE: (Boolean, (RenderPipelines.TextParameters) -> PipelineResult) -> GuiPipeline =
-    MemoizeUtil.memoize { grayscale, builder ->
+private val GUI_TEXT_RENDER_PIPELINE_CACHE: (Boolean, TextShader) -> GuiPipeline =
+    MemoizeUtil.memoize { grayscale, shader ->
         GuiPipeline.of {
-            builder(RenderPipelines.TextParameters(if (!grayscale) TextRenderPipelineVariant.GUI else TextRenderPipelineVariant.GUI_GRAYSCALE, null))
+            shader.getPipelines(RenderPipelines.TextParameters(if (!grayscale) TextRenderPipelineVariant.GUI else TextRenderPipelineVariant.GUI_GRAYSCALE, null))
         }
     }
 
-private val TEXT_RENDER_TYPE_CACHE: (Identifier, Font.DisplayMode, Boolean, (RenderPipelines.TextParameters) -> PipelineResult) -> RenderType =
-    { texture, mode, grayscale, builder ->
+private val TEXT_RENDER_TYPE_CACHE: (Identifier, Font.DisplayMode, Boolean, TextShader) -> RenderType =
+    { texture, mode, grayscale, shader ->
 
         val variant = when (mode) {
             NORMAL -> if (!grayscale) TextRenderPipelineVariant.WORLD else TextRenderPipelineVariant.WORLD_GRAYSCALE
@@ -37,10 +37,10 @@ private val TEXT_RENDER_TYPE_CACHE: (Identifier, Font.DisplayMode, Boolean, (Ren
 
         val setup = if (variant.supportsOit) {
             RenderSetup.builder { stage ->
-                builder(RenderPipelines.TextParameters(variant, stage))
+                shader.getPipelines(RenderPipelines.TextParameters(variant, stage))
             }
         } else {
-            RenderSetup.nonOitBuilder(builder(RenderPipelines.TextParameters(variant, null)))
+            RenderSetup.nonOitBuilder(shader.getPipelines(RenderPipelines.TextParameters(variant, null)))
         }
 
         when (mode) {
@@ -84,8 +84,8 @@ internal fun createTextRenderType(
     mode: Font.DisplayMode,
     grayScale: Boolean,
 ): RenderType {
-    //~ if >= 26.4 'shader.getPipelines(mode, grayScale)' -> 'shader::getPipelines'
-    return TEXT_RENDER_TYPE_CACHE(location, mode, grayScale, shader::getPipelines)
+    //~ if >= 26.4 'shader.getPipelines(mode, grayScale)' -> 'shader'
+    return TEXT_RENDER_TYPE_CACHE(location, mode, grayScale, shader)
 }
 
 //? if >= 26.4 {
@@ -94,7 +94,7 @@ internal fun createTextGuiPipeline(
     shader: TextShader,
     grayScale: Boolean,
 ): GuiPipeline {
-    return GUI_TEXT_RENDER_PIPELINE_CACHE(grayScale, shader::getPipelines)
+    return GUI_TEXT_RENDER_PIPELINE_CACHE(grayScale, shader)
 }//?}
 
 public fun Style.textShader(): TextShader? = this.`meowddingchroma$getTextShader`()
@@ -113,6 +113,7 @@ public var MutableComponent.textShader: TextShader?
 //public typealias PipelineResult = Pair<RenderPipeline, OitPipelineSet?>
 //? else
 public typealias PipelineResult = RenderPipeline
+
 
 public interface TextShader {
 

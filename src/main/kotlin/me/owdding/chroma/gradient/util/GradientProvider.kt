@@ -9,11 +9,15 @@ public fun interface GradientProvider : MemoizeExtractor {
 
     public companion object {
         @IncludedCodec
-        public val CODEC: Codec<GradientProvider> = Codec.INT.listOf(1, MAX_VALUE).xmap(
+        public val CODEC: Codec<GradientProvider> = Codec.INT.listOf().xmap(
             { GradientProvider { it } },
             { it.getColors() },
         )
+
+        private val WHITE: GradientProvider = { listOf(-1) }
     }
+
+    public fun orWhite(): GradientProvider = this.takeIf { getColors().isNotEmpty() } ?: WHITE
 
     override fun cacheType(): Any? = getColors()
 }

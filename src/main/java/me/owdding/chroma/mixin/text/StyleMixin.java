@@ -161,7 +161,7 @@ public abstract class StyleMixin implements TextShaderHolder {
                         this.font
                 ),
                 this.meowddingchroma$textShader,
-                meowddingchroma$textShader);
+                shader);
         meowddingchroma$SHADER.set(previous);
         return value;
     }

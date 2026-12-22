@@ -5,6 +5,7 @@ import me.owdding.chroma.gradient.GradientFill.animatedGradient
 import me.owdding.chroma.gradient.PrideShader
 import me.owdding.chroma.gradient.TexturedGradient
 import me.owdding.chroma.gradient.util.GradientDirection
+import me.owdding.chroma.gradient.util.GradientShader
 import me.owdding.chroma.gradient.withTextShader
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
@@ -37,7 +38,8 @@ object MeowddingChromaTest : ClientModInitializer {
                     .withStyle(ChatFormatting.STRIKETHROUGH) to PrideShader.TRANS.withParams(UP, 3f),
                 Component.literal("Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.")
                     .withStyle(ChatFormatting.UNDERLINE) to PrideShader.PANSEXUAL.withParams(LEFT, 2f),
-                Component.literal("Lorem ipsum dolor sit amet, consetetur sadipscing elitr,")
+                Component.literal("äüpüß") to GradientShader(),
+                Component.literal("Lorem ipsum dolor sit amet, consetetur sadipscing elitr")
                     .withStyle(ChatFormatting.OBFUSCATED) to PrideShader.LESBIAN.withParams(UP_RIGHT, 1f),
             ).entries.forEach { (str, shader) ->
                 graphics.text(font, str.withTextShader(shader), 10, y, -1)

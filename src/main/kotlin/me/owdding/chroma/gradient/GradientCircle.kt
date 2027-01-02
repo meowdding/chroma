@@ -52,7 +52,7 @@ public object GradientCircle {
         guiRenderState.addGuiElement(
             GradientCircleGuiElement(
                 centerX, centerY, radius,
-                scissorStack.peek(), gradient, Matrix3x2f(pose()),
+                scissorStack.peek(), gradient, pose().copy()),
             ),
         )
     }

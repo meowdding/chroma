@@ -1,6 +1,7 @@
 package me.owdding.chroma.test
 
 import me.owdding.chroma.MeowddingChroma.id
+import me.owdding.chroma.gradient.GradientCircle.gradientCircle
 import me.owdding.chroma.gradient.GradientFill.animatedGradient
 import me.owdding.chroma.gradient.PrideShader
 import me.owdding.chroma.gradient.TexturedGradient
@@ -59,6 +60,7 @@ object MeowddingChromaTest : ClientModInitializer {
                     2f,
                     index.toFloat().plus(1) * 0.33f,
                 )
+                graphics.gradientCircle(330, y + 10, 10, entry.shader())
                 y += 21
             }
 

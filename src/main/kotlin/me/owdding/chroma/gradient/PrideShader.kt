@@ -33,6 +33,7 @@ public enum class PrideShader(colors: List<Int>, private val shader: GradientSha
 
     constructor(vararg colors: Int) : this(colors.toList())
 
+    public fun shader(): GradientShader = shader
     public fun withParams(direction: GradientDirection = RIGHT, speed: Float = 1f, width: Float = 1f): GradientShader {
         return GradientShader(getColors(), direction, speed = speed, width = width)
     }
